@@ -50,6 +50,8 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+.pytest-tmp-*/
+.pytest_tmp*/
 cover/
 
 # Translations
@@ -218,3 +220,58 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Model weights and replay snapshots remain local.
+*.pt
+*.pt.*
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Keep only the three training-metric sources used by the report and poster.
+/checkpoints/*
+!/checkpoints/mappo_new/
+/checkpoints/mappo_new/*
+!/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_episodes8_seed1/
+!/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_episodes8_seed1_popart/
+!/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_transitions3200_adamrescale0_seed1/
+/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_episodes8_seed1/*
+/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_episodes8_seed1_popart/*
+/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_transitions3200_adamrescale0_seed1/*
+!/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_episodes8_seed1/metrics.jsonl
+!/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_episodes8_seed1_popart/metrics.jsonl
+!/checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_transitions3200_adamrescale0_seed1/metrics.jsonl
+
+# Test runs and local build intermediates.
+/.codex_pytest_*/
+/.poster-build/*
+!/.poster-build/*.py
+!/.poster-build/*.ps1
+!/.poster-build/*-powerpoint-audit.json
+!/.poster-build/*-security-audit.json
+/.report-build/*
+!/.report-build/*.py
+
+# This data directory contains permanent figure inputs, despite its old name.
+/tmp/*
+!/tmp/poster_data/
+/tmp/poster_data/*
+!/tmp/poster_data/*.csv
+!/tmp/poster_data/extract_poster_series.ps1
+!/tmp/poster_data/qfix-return-render.png
+!/tmp/poster_data/qfix-winrate-render.png
+
+# LaTeX intermediates and duplicate compiler output names.
+/output/report/*.aux
+/output/report/*.bbl
+/output/report/*.blg
+/output/report/*.out
+/output/report/main.pdf
+/output/report/report_with_appendix.pdf
+/output/report/figures/*.preview.png
+/output/poster/.gitkeep
+
+# These two logs are referenced by the frozen-evaluation run manifest.
+!/evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.log
+!/evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.log
