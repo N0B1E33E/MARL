@@ -1,0 +1,144 @@
+{
+  "schema_version": "poster-release-1.0",
+  "document": {
+    "title": "IGM Value Factorization vs. Policy Optimization in SMACv2: Reproducing Q+FIX-sum and Recurrent MAPPO",
+    "author": "Eric Chen",
+    "email": "chen.zeyu@northeastern.edu",
+    "course": "CS 5180 - Reinforcement Learning and Sequential Decision Making",
+    "semester": "Fall 2026",
+    "instructor": "Robert Platt",
+    "language": "en-US"
+  },
+  "approval": {
+    "status": "approved",
+    "approver": "Eric Chen",
+    "approval_basis": "User message: approved and requested poster generation",
+    "approval_recorded_at": "2026-12-08T12:47:06-05:00",
+    "approved_content_draft_sha256": "633dc5dcb48ac0f722fadf1c78b8c42e6944fe7786391da51a1e223aa89d6a41",
+    "copy_edit_scope": "Non-substantive shortening and accuracy-preserving poster copy edits"
+  },
+  "canvas_and_print": {
+    "requested_canvas_mm": [1188, 840],
+    "powerpoint_saved_size_emu": [42767250, 30240288],
+    "powerpoint_saved_size_in": [46.7708, 33.0712],
+    "orientation": "landscape",
+    "tile_plan": "4 columns x 4 rows of A4 landscape",
+    "tile_size_mm": [297, 210],
+    "outer_safe_margin_mm": 20,
+    "internal_seam_safe_margin_mm": 13,
+    "bleed_mm": 0,
+    "print_scale": "Actual Size / 100%",
+    "color_mode": "RGB PowerPoint/PDF; no CMYK claim"
+  },
+  "result_snapshot": {
+    "qfix": {
+      "environment_steps": 8796203,
+      "wins": 367,
+      "episodes": 500,
+      "win_rate": 0.734,
+      "win_rate_wilson_95_ci": [0.6936, 0.7708],
+      "mean_return": 16.8200486,
+      "mean_return_bootstrap_95_ci": [16.4199, 17.2151]
+    },
+    "mappo_v3": {
+      "environment_steps": 1613489,
+      "wins": 203,
+      "episodes": 500,
+      "win_rate": 0.406,
+      "win_rate_wilson_95_ci": [0.3638, 0.4496],
+      "mean_return": 14.3132743,
+      "mean_return_bootstrap_95_ci": [13.7129, 14.8992]
+    },
+    "budget_ratio_qfix_over_mappo": 5.4517,
+    "interpretation": "Unequal-budget single-seed checkpoint comparison; not a matched-budget sample-efficiency ranking"
+  },
+  "sources": [
+    {
+      "id": "approved_content_draft",
+      "path": "../../poster_content_draft.md",
+      "sha256": "633dc5dcb48ac0f722fadf1c78b8c42e6944fe7786391da51a1e223aa89d6a41",
+      "author_verified": true
+    },
+    {
+      "id": "qfix_500_episode_evaluation",
+      "path": "../../evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json",
+      "sha256": "c7377e34416dff775701adbfa55634d1bdd04dcf1187cc2f789b6acc2d7af85f",
+      "author_verified": true
+    },
+    {
+      "id": "mappo_500_episode_evaluation",
+      "path": "../../evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json",
+      "sha256": "72ee47d0a08c18d50be3c09f7bda5319af487e641226ef6f6ce817b1bb2a3bc2",
+      "author_verified": true
+    },
+    {
+      "id": "qfix_paper_win_rate_digitization",
+      "path": "../../tmp/poster_data/qfix_paper_5v5_terran_winrate.csv",
+      "sha256": "b29d93436373f0840698d12c75baba9c4a3b6cccb7997fc41635c65318d10351",
+      "provenance": "Digitized without smoothing or interpolation from the Q+FIX paper SVG",
+      "author_verified": true
+    },
+    {
+      "id": "qfix_paper_return_digitization",
+      "path": "../../tmp/poster_data/qfix_paper_5v5_terran_return.csv",
+      "sha256": "f73da5258aa86261f485ad39f123e5fd26057bd252050783cadd250d4f3afb17",
+      "provenance": "Digitized without smoothing or interpolation from the Q+FIX paper SVG",
+      "author_verified": true
+    },
+    {
+      "id": "smacv2_screenshot",
+      "path": "../../../SMACv2_Screenshot.png",
+      "sha256": "6bcc74b93ba61bfe280bf764dc92c377b4ff0d3d7bdd53d20c41b9464ec81409",
+      "permission": "User-supplied local project screenshot approved for the poster",
+      "alt_text": "Live SMACv2 Terran 5v5 episode produced by the local implementation. The debug overlay records unit creation and matching.",
+      "author_verified": true
+    }
+  ],
+  "outputs": [
+    {
+      "role": "editable_poster",
+      "path": "Eric_Chen_CS5180_MARL_Poster.pptx",
+      "sha256": "ed16620d5c69190209a3fc234fc2248e5e97f6c667b39774720d6bb9173960a5",
+      "bytes": 4297399
+    },
+    {
+      "role": "full_size_print_pdf",
+      "path": "Eric_Chen_CS5180_MARL_Poster_full_size.pdf",
+      "sha256": "3adad1bdfe187916a579d8bb4a44db117718849354a291c18e71188b6e7695ec",
+      "bytes": 686897
+    },
+    {
+      "role": "a4_tile_print_pdf",
+      "path": "Eric_Chen_CS5180_MARL_Poster_A4_tiles_4x4.pdf",
+      "sha256": "eb2e4a458ad72f64b969ddc3c6fb87d77d447df6c8b7726e34034c5e7f474df5",
+      "bytes": 202051
+    },
+    {
+      "role": "print_assembly_guide",
+      "path": "Eric_Chen_CS5180_MARL_Poster_print_guide.pdf",
+      "sha256": "89832ca67f758f7b468b407ec0864253d9067744517f96919805d2f50b682372",
+      "bytes": 11143
+    }
+  ],
+  "validation": {
+    "powerpoint_reopened_after_generation": true,
+    "powerpoint_shape_count": 2373,
+    "text_overflow_count": 0,
+    "single_font_family": "Arial",
+    "font_size_grid_points": 0.5,
+    "package_integrity_findings": 0,
+    "external_relationships": 0,
+    "macros_activex_ole_or_embedded_files": 0,
+    "text_runs_explicitly_english": "315/315",
+    "pictures_with_alt_text": "1/1",
+    "full_pdf_pages": 1,
+    "a4_tile_pdf_pages": 16,
+    "all_tiles_rendered_and_visually_reviewed": true,
+    "manual_powerpoint_accessibility_checker_completed": false,
+    "manual_reduced_scale_print_proof_completed": false
+  },
+  "citation_policy": {
+    "scientific_agent_skills_reference_included": false,
+    "reason": "Author explicitly requested that this reference not be added"
+  }
+}

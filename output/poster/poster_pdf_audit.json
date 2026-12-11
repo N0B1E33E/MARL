@@ -1,0 +1,25 @@
+{
+  "full_pdf_pages": 1,
+  "full_pdf_size_points": [
+    3367.56005859375,
+    2381.159912109375
+  ],
+  "tile_pdf_pages": 16,
+  "tile_size_points": [
+    841.8897637795277,
+    595.2755905511812
+  ],
+  "rendered_tile_count": 16,
+  "tile_render_dimensions_pixels": [
+    1228,
+    869
+  ],
+  "montage_dimensions_pixels": [
+    3680,
+    2796
+  ],
+  "full_pdf": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\poster\\Eric_Chen_CS5180_MARL_Poster_full_size.pdf",
+  "tiled_pdf": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\poster\\Eric_Chen_CS5180_MARL_Poster_A4_tiles_4x4.pdf",
+  "guide_pdf": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\poster\\Eric_Chen_CS5180_MARL_Poster_print_guide.pdf",
+  "tile_montage": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\poster\\Eric_Chen_CS5180_MARL_Poster_A4_tiles_montage.png"
+}
