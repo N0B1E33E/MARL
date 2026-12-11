@@ -1,0 +1,147 @@
+{
+  "verified_on": "2026-12-10",
+  "reference_count": 9,
+  "scope": "Bibliographic metadata and source-to-claim audit; no report prose or experimental measurements are generated here.",
+  "references": [
+    {
+      "bibtex_key": "baisero2026qfix",
+      "source_urls": [
+        "https://rlj.cs.umass.edu/2026/papers/Paper121.html",
+        "https://rlj.cs.umass.edu/2026/papers/Paper121.pdf",
+        "https://arxiv.org/html/2505.10484v1"
+      ],
+      "supports": [
+        "IGM-preserving value decomposition and the QFIX family.",
+        "Additive Q+FIX-sum with detached summed advantages: sum_i Q_i + w * sg[sum_i A_i] + b, where w > -1.",
+        "Stateful IGM compares decentralized greedy utilities with joint values marginalized over the state conditional on joint history.",
+        "State-only fixing models w(s,a), b(s) preserve IGM but do not achieve the full IGM-complete function class.",
+        "The SMACv2 paper experiments use state-only fixing networks, five independent runs per model per scenario, and bootstrapped 95% confidence intervals."
+      ],
+      "verification_notes": [
+        "Official RLJ record: volume 7, year 2026, author Aathira Sunil Pillai. The site still labels the record pre-proceedings and leaves pages TBD; pages and unverified journal DOI are omitted.",
+        "For additive Q+FIX, w > -1; w > 0 belongs to the original non-additive QFIX parameterization.",
+        "Stop-gradient preserves forward values but blocks advantage-path gradients. Its empirical benefit is discussed as a hypothesis, not a proven optimization-stability guarantee.",
+        "Describe MAPPO as not imposing an IGM value-factorization constraint, not as violating IGM. This implementation comparison does not isolate a causal effect of IGM alone."
+      ],
+      "figure_provenance_caution": "When reusing the poster's reference curves extracted from arXiv:2505.10484v1 or its pinned repository data, retain that version in the caption/provenance. Updating the bibliography to RLJ 2026 does not mean the curves were re-extracted or verified against the revised RLJ PDF. Paper multi-seed training-time evaluation bands and local single-checkpoint 500-episode evaluation intervals describe different uncertainty."
+    },
+    {
+      "bibtex_key": "yu2022mappo",
+      "source_urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2022/hash/9c1535a02f0ce079433344e14d910597-Abstract.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/file/9c1535a02f0ce079433344e14d910597-Paper-Datasets_and_Benchmarks.pdf"
+      ],
+      "supports": [
+        "MAPPO as a cooperative multi-agent PPO method with centralized value learning and decentralized policies.",
+        "The importance of implementation choices including value normalization, death masking, data reuse, and training configuration."
+      ],
+      "verification_notes": [
+        "Use the NeurIPS 2022 publication year, volume 35, pages 24611-24624; the initial arXiv release was 2021.",
+        "Local architecture details and the three local revisions require local code/checkpoint evidence rather than attribution to the paper."
+      ]
+    },
+    {
+      "bibtex_key": "ellis2023smacv2",
+      "source_urls": [
+        "https://papers.neurips.cc/paper_files/paper/2023/hash/764c18ad230f9e7bf6a77ffc2312c55e-Abstract-Datasets_and_Benchmarks.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/764c18ad230f9e7bf6a77ffc2312c55e-Paper-Datasets_and_Benchmarks.pdf"
+      ],
+      "supports": [
+        "SMACv2 as a cooperative MARL benchmark with procedurally generated scenarios, partial observability, and generalization across scenario instances.",
+        "The need for closed-loop policies in the improved benchmark."
+      ],
+      "verification_notes": [
+        "Use the NeurIPS 2023 publication year, volume 36, pages 37567-37593; the initial arXiv release was 2022.",
+        "The local 5v5 dimensions, difficulty, reward settings, seed, and episode limit must be supported by the local configuration, not treated as universal benchmark constants."
+      ]
+    },
+    {
+      "bibtex_key": "schulman2017ppo",
+      "source_urls": [
+        "https://arxiv.org/abs/1707.06347"
+      ],
+      "supports": [
+        "The PPO clipped policy surrogate and multiple optimization epochs on sampled trajectories."
+      ],
+      "verification_notes": [
+        "The cited original is a 2017 arXiv preprint. DOI 10.48550/arXiv.1707.06347 identifies that preprint.",
+        "PPO clipping does not guarantee monotonically increasing empirical return or win rate."
+      ]
+    },
+    {
+      "bibtex_key": "schulman2016gae",
+      "source_urls": [
+        "https://arxiv.org/abs/1506.02438",
+        "https://iclr.cc/archive/www/2016.html"
+      ],
+      "supports": [
+        "Generalized advantage estimation as an exponentially weighted sum of TD residuals and its bias-variance tradeoff."
+      ],
+      "verification_notes": [
+        "ICLR's official 2016 accepted-paper list confirms the publication venue and year; the initial preprint was uploaded in 2015.",
+        "Finite-rollout termination and truncation handling in this project require local implementation evidence."
+      ]
+    },
+    {
+      "bibtex_key": "sunehag2018vdn",
+      "source_urls": [
+        "https://aamas.csc.liv.ac.uk/Proceedings/aamas2018/pdfs/p2085.pdf"
+      ],
+      "supports": [
+        "Additive decomposition of a team value into per-agent utilities trained from team rewards."
+      ],
+      "verification_notes": [
+        "The official AAMAS 2018 extended abstract spans pages 2085-2087 and has the title suffix Based On Team Reward.",
+        "Do not combine the shorter arXiv title with the official proceedings title without explicitly identifying the version."
+      ]
+    },
+    {
+      "bibtex_key": "rashid2018qmix",
+      "source_urls": [
+        "https://proceedings.mlr.press/v80/rashid18a.html"
+      ],
+      "supports": [
+        "Monotonic mixing of individual utilities enables decentralized greedy action selection consistent with the joint value.",
+        "A value-factorization comparator with a more expressive mixer than a simple additive sum."
+      ],
+      "verification_notes": [
+        "Metadata follows the official PMLR BibTeX: ICML 2018, PMLR volume 80, pages 4295-4304, author Christian Schroeder.",
+        "Use the QFIX source for the specific IGM-completeness discussion rather than treating QMIX as covering the entire IGM function class."
+      ]
+    },
+    {
+      "bibtex_key": "vanhasselt2016popart",
+      "source_urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2016/hash/5227b6aaf294f5f027273aebf16015f2-Abstract.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2016/file/5227b6aaf294f5f027273aebf16015f2-Paper.pdf"
+      ],
+      "supports": [
+        "Adaptive value-target normalization with compensation that preserves unnormalized network outputs."
+      ],
+      "verification_notes": [
+        "Author list follows the PDF title page. The NeurIPS landing-page metadata duplicates Arthur Guez; the bibliography removes that duplicate.",
+        "The source does not establish the efficacy of this project's custom Adam-state rescaling or prove the cause of local collapse."
+      ]
+    },
+    {
+      "bibtex_key": "baisero2025qfixcode",
+      "source_urls": [
+        "https://github.com/abaisero/pymarl2-qfix/commit/4470a04775ab4b1aeb4339dcaae6429013b17bb8",
+        "https://api.github.com/repos/abaisero/pymarl2-qfix/commits/4470a04775ab4b1aeb4339dcaae6429013b17bb8"
+      ],
+      "supports": [
+        "A pinned official QFIX/PyMARL2 implementation reference for reproducibility and configuration comparison."
+      ],
+      "verified_commit": {
+        "sha": "4470a04775ab4b1aeb4339dcaae6429013b17bb8",
+        "author": "abaisero",
+        "author_date_utc": "2025-05-10T20:02:06Z",
+        "message": "organize scripts for NeurIPS"
+      },
+      "verification_notes": [
+        "The exact hash, author timestamp, and message were confirmed through the GitHub API.",
+        "Citing a pinned implementation does not establish bitwise or full experimental equivalence between the local reproduction and the paper."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+\section{Reproducibility Details}
+\label{app:reproduce}
+The project code is local and does not yet have a public repository URL. Commands below run from the \texttt{MARL} directory in Windows PowerShell with Python 3.11. StarCraft II must be installed, and the SMAC map must be present under \path{Maps/SMAC_Maps/32x32_flat.SC2Map}. The report source package includes figures, summary data, and provenance files; it does not include the game installation or model checkpoints.
+
+\subsection{Configuration}
+\begin{table}[h]
+\centering
+\caption{Additional settings used by the saved runs.}
+\small
+\begin{tabular}{p{0.46\columnwidth}p{0.43\columnwidth}}
+\toprule
+Setting & Value \\
+\midrule
+\qfix{} agent / mixer size & 64 / 64 \\
+Replay capacity / sampled batch & 5,000 / 128 episodes \\
+Replay warmup & 128 episodes \\
+Target hard update interval & 200 completed episodes \\
+Exploration schedule & $1.0\to0.05$ over 100,000 accepted steps \\
+\qfix{} gradient norm limit & 10 \\
+MAPPO actor / critic hidden size & 64 / 64 \\
+MAPPO full-batch PPO epochs & 5 \\
+MAPPO Huber threshold & 10 \\
+MAPPO value-loss coefficient & 1.0 \\
+EMA decay / epsilon & 0.99999 / $10^{-5}$ \\
+ValueNorm variance floor & 0.01 \\
+Adam-state rescaling, v3 & Disabled \\
+Training / evaluation seed & 1 / 10001 \\
+Environment rebuild limit & 3 per episode \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The environment configuration uses \texttt{10gen\_terran}, five agents and five enemies, difficulty 7, and dense rewards. Terran team sampling assigns weights 0.45, 0.45, and 0.10 to marines, marauders, and medivacs. The \texttt{surrounded\_and\_reflect} starting-position distribution uses probability 0.5 on a $32\times32$ map. Both saved configurations set \texttt{bootstrap\_time\_limit=False}. Version 3 is recurrent only in the actor; its centralized critic is feedforward.
+
+\subsection{Training and Resume}
+The examples use separate output directories so that a new run does not overwrite the checkpoints used in this report. Device selection can be changed if a compatible CUDA build of PyTorch is installed.
+\begin{lstlisting}[language={}]
+$env:SC2PATH = 'E:/BattleNet/StarCraft II'
+
+python3.11 -m src.train_qfix `
+  --env smacv2 --updates 21830 --seed 1 `
+  --device cpu `
+  --checkpoint-path checkpoints/reproduction_qfix/latest.pt
+
+python3.11 -m src.algo.MAPPO_new.train `
+  --env smacv2 --updates 500 --seed 1 `
+  --device cpu --transitions-per-update 3200 `
+  --checkpoint-path checkpoints/reproduction_mappo_v3/latest.pt
+\end{lstlisting}
+To continue one of these runs, add \texttt{--resume} to its training command and set \texttt{--updates} above the saved update. The argument is a total target, not a number of extra updates. A checkpoint restores the saved learning state; it does not reproduce an interrupted StarCraft II battle. Fresh runs with these settings may therefore reach different exact step counts.
+
+\subsection{Frozen Evaluation}
+Set the checkpoint variable to the required saved model. The \qfix{} endpoint is update 21,830; MAPPO v1/v2/v3 use updates 3,410, 5,600, and 500. The v3 path ends in \path{transitions3200_adamrescale0_seed1}; v1/v2 use \path{episodes8_seed1}, with \texttt{\_popart} appended for v2. All endpoint evaluations use \texttt{latest.pt}. Version 3's separate \texttt{best.pt} was chosen by rolling training wins, with return breaking ties; its recorded best window is update 449 with 50\% wins.
+\begin{lstlisting}[language={}]
+$qfix = 'checkpoints/qfix/qfix_sum_smacv2_terran_5v5_d7_dense_terminal_seed1/latest.pt'
+python3.11 -m src.evaluate_qfix `
+  --checkpoint-path $qfix --episodes 500 `
+  --evaluation-seed 10001 --device cpu `
+  --checkpoint-only `
+  --output-json evaluation_results/recheck_qfix.json
+
+$mappo = 'checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_transitions3200_adamrescale0_seed1/latest.pt'
+python3.11 -m src.algo.MAPPO_new.evaluate `
+  --checkpoint-path $mappo --episodes 500 `
+  --evaluation-seed 10001 --device cpu `
+  --checkpoint-only `
+  --output-json evaluation_results/recheck_mappo.json
+\end{lstlisting}
+The actor-only evaluator can load the earlier recurrent checkpoint versions. It checks the actor state and uses the corresponding recurrent inputs, without applying a new critic or normalizer to action selection. The v1/v2 evaluation manifest records the code and checkpoint hashes; the checkpoint hashes are unchanged before and after evaluation.
+
+\section{Mask Semantics and Validation}
+For a padded episode batch, \texttt{filled} marks real transitions and \texttt{alive} marks agents that can take actions other than no-op. The intended computation is:
+\begin{lstlisting}[language=Python]
+# Schematic shapes: [batch, time, agent].
+policy_mask = filled & alive
+value_mask = filled.expand_as(alive)
+
+actor_loss = masked_mean(ppo_loss, policy_mask)
+entropy = masked_mean(action_entropy, policy_mask)
+value_norm.update(returns, value_mask)
+critic_loss = masked_mean(value_loss, value_mask)
+\end{lstlisting}
+This snippet states the mask contract, rather than replacing the full learner. In the actual learner, statistics and PopArt compensation update once per PPO epoch, and the old rollout values are converted to the current normalized coordinates before value clipping. Death does not stop GAE; a team episode boundary does.
+
+The targeted rerun covers death-state gradients and normalization, raw-value preservation, and both Adam-state switch settings. It reports four passes and ten tests outside this selection:
+\begin{lstlisting}[language={}]
+python3.11 -m pytest -q `
+  test/test_mappo_new_death_value.py `
+  test/test_mappo_new_learner_checkpoint.py `
+  -k 'death_value_is_trained or value_norm_update_preserves_raw_critic_predictions or adam_state_rescale_ablation'
+\end{lstlisting}
+
+\subsection{Death-Value Error in GAE}
+For an isolated error $e$ in $V(x_{i,t+1})$, with the team continuing and the following transition included, $\Delta\delta_{i,t}=\gamma e$ and $\Delta\delta_{i,t+1}=-e$. Hence
+\[
+ \Delta\hat A_{i,t}=\gamma(1-\lambda)e.
+\]
+Earlier steps receive this effect weighted by powers of $\gamma\lambda$. Persistent errors across several death timesteps contribute several such terms. At $\lambda=1$ in a complete episode with a terminal endpoint, intermediate value errors telescope away; these runs use $\lambda=0.95$. Thus the bias pathway includes cancellation as well as propagation. Death masking reduces the input to an ID-specific constant, while the value mask determines whether that input receives direct target supervision.
+
+\subsection{Normalization and Floating-Point Boundaries}
+\label{app:numerics}
+The normalization feedback path spans rollout collection and learner updates; GAE targets are computed once per update. Statistics then update each PPO epoch. Ordinary ValueNorm can work without PopArt, so absent output compensation alone is not proof of instability. Historical checkpoint statistics support the scale diagnosis, while the original v1 source snapshot was not retained.
+
+The \qfix{} weight uses $|\widetilde w+1|-1+10^{-10}$. In real arithmetic this is greater than $-1$; float32 can round it to $-1$ when $\widetilde w=-1$. The IGM argument assumes $1+w>0$, so this edge requires a separate numerical check. The recorded runs do not establish whether it occurred during training.
+
+\section{Data and Source Provenance}
+\texttt{data/frozen\_evaluations.csv} contains the four 500-episode summaries. \texttt{data/report\_evidence.json} records source paths, checksums, historical comparisons, and interpretation limits. \texttt{data/method\_audit.json} records the checkpoint configurations and source-code locations used for the method description. The figure provenance files describe transformations and the paper-curve source.
+
+All four endpoint evaluations retain 500 episode records each. \path{data/conditional_returns.csv} summarizes returns by win/loss outcome; its JSON companion verifies the mixture identity and records source hashes. The older 200-episode A/B comparisons have saved console-output provenance. Trained versus untrained mean returns were 13.8278 versus 1.4781 for \qfix{}, and 9.6324 versus 0.3470 for basic MAPPO.
+
+The training plots have no extra smoothing. Median log spacing is 3,647 steps for v1, 3,875 for v2, and 32,273.5 for v3. Within continuous segments, all 341 v1 and 546 v2 adjacent pairs overlap in their episode windows; all 50 v3 pairs are disjoint. The v3 windows at updates 250 and 260 cover episodes 18,142--18,241 and 18,878--18,977. Its highest saved log point is 43\%, distinct from the 50\% best-window metadata. The v2 gap remains unconnected. Paper curves come from arXiv v1 SVG figures. The QFIX code reference is commit \texttt{4470a04775ab4b1aeb4339dcaae6429013b17bb8}~\cite{baisero2025qfixcode}.

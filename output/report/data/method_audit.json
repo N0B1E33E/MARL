@@ -1,0 +1,180 @@
+{
+  "verified_date": "2026-12-10",
+  "checkpoint_configs": {
+    "qfix": {
+      "checkpoint": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\checkpoints\\qfix\\qfix_sum_smacv2_terran_5v5_d7_dense_terminal_seed1\\latest.pt",
+      "version": 1,
+      "config": {
+        "algorithm": "q+fix-sum",
+        "environment": {
+          "name": "smacv2",
+          "seed": 1,
+          "race": "terran",
+          "map": "10gen_terran",
+          "n_units": 5,
+          "n_enemies": 5,
+          "difficulty": "7",
+          "reward_sparse": false,
+          "bootstrap_time_limit": false
+        },
+        "agent": {
+          "hidden_dim": 64,
+          "previous_action_input": true,
+          "agent_id_input": true
+        },
+        "mixer": {
+          "hidden_dim": 64,
+          "detach_advantages": true
+        },
+        "learner": {
+          "gamma": 0.99,
+          "td_lambda": 0.6,
+          "learning_rate": 0.001,
+          "max_grad_norm": 10.0,
+          "target_update_interval_episodes": 200
+        },
+        "replay": {
+          "capacity": 5000,
+          "batch_size": 128,
+          "episodes_per_update": 8
+        },
+        "exploration": {
+          "start": 1.0,
+          "finish": 0.05,
+          "anneal_steps": 100000
+        },
+        "protocol_recovery": {
+          "max_rebuilds_per_episode": 3
+        }
+      },
+      "env_info": {
+        "n_agents": 5,
+        "obs_dim": 82,
+        "state_dim": 120,
+        "n_actions": 11,
+        "episode_limit": 200
+      }
+    },
+    "mappo_v3": {
+      "checkpoint": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\checkpoints\\mappo_new\\smacv2_terran_5v5_d7_dense_terminal_transitions3200_adamrescale0_seed1\\latest.pt",
+      "version": 3,
+      "config": {
+        "environment": {
+          "name": "smacv2",
+          "seed": 1,
+          "race": "terran",
+          "map": "10gen_terran",
+          "n_units": 5,
+          "n_enemies": 5,
+          "difficulty": "7",
+          "reward_sparse": false,
+          "bootstrap_time_limit": false
+        },
+        "hidden_dim": 64,
+        "transitions_per_update": 3200,
+        "protocol_recovery": {
+          "max_rebuilds_per_episode": 3
+        },
+        "mappo": {
+          "actor_lr": 0.0005,
+          "critic_lr": 0.0005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_coef": 0.2,
+          "value_coef": 1.0,
+          "entropy_coef": 0.01,
+          "max_grad_norm": 10.0,
+          "update_epochs": 5,
+          "huber_delta": 10.0,
+          "value_norm_beta": 0.99999,
+          "value_norm_epsilon": 1e-05,
+          "value_norm_variance_floor": 0.01,
+          "rescale_critic_optimizer_state": false
+        }
+      },
+      "env_info": {
+        "n_agents": 5,
+        "obs_dim": 82,
+        "state_dim": 120,
+        "n_actions": 11,
+        "episode_limit": 200
+      }
+    }
+  },
+  "qfix": {
+    "formula": "Q_tot(s,a,h) = sum_i Q_i(h_i,a_i) + w(s,a) sg[sum_i(Q_i(h_i,a_i)-max_available_u Q_i(h_i,u))] + b(s)",
+    "weight_parameterization": "abs(raw_weight + 1) - 1 + 1e-10; mathematical constraint w > -1",
+    "fixer_inputs": "w: state + flattened joint one-hot actions; b: state only; both one 64-unit ReLU hidden layer",
+    "gradient": "detach advantage branch only; base sum of selected Q values remains differentiable",
+    "agent": "shared Linear(98,64)-ReLU-GRUCell(64,64)-Linear(64,11); separate hidden state per agent; previous action and one-hot ID inputs",
+    "target": "Double-Q selects next actions from online masked Q values and evaluates with target agent/mixer; TD(lambda), gamma .99, lambda .6",
+    "loss": "0.5 * mean squared TD error over filled team transitions",
+    "replay": "FIFO capacity 5000 complete episodes; uniform without-replacement sample of 128 episodes; pad to batch longest episode",
+    "schedule": "warmup 128 episodes, then collect 8 complete episodes and perform one optimizer step per learner update; target hard sync when >=200 episodes since last sync",
+    "epsilon": "linear from 1.0 to .05 over 100000 accepted environment steps",
+    "sources": [
+      "src/algo/qfix/mixer.py:7-91",
+      "src/algo/qfix/agent.py:7-35",
+      "src/algo/qfix/learner.py:17-74",
+      "src/algo/qfix/learner.py:186-279",
+      "src/algo/qfix/replay_buffer.py:140-168",
+      "src/train_qfix.py:469-493"
+    ]
+  },
+  "mappo_v3": {
+    "actor": "LayerNorm(98), Linear(98,64), ReLU, GRUCell(64,64), Linear(64,11); shared parameters, per-agent hidden states; orthogonal initialization",
+    "critic": "LayerNorm(218), Linear(218,64), ReLU, Linear(64,64), ReLU, Linear(64,1). Input: state120 + local obs82 + action availability11 + agent ID5",
+    "death_input": "zero state, observation and available-action features before LayerNorm, retain one-hot ID; critic is feedforward, actor recurrent",
+    "masks": "policy = filled AND alive; value = filled; active = any available action other than no-op action0",
+    "gae": "delta=r+gamma*(1-terminated)*Vnext-V; recursive continuation excludes terminated or truncated; no alive mask in GAE; padded entries excluded",
+    "actor_objective": "negative clipped PPO surrogate averaged over policy_mask minus .01 mean entropy; normalized advantages over policy_mask",
+    "critic_objective": "maximum of unclipped/clipped Huber errors in current normalized coordinates, averaged over value_mask; Huber delta10 and clip.2",
+    "normalization": "float64 debiased EMA beta .99999; epsilon1e-5; variance floor .01; update from value_mask returns once per PPO epoch",
+    "popart": "on every normalizer update, rescale final weight Wnew=sigma_old/sigma_new*Wold and bnew=(sigma_old*bold+mu_old-mu_new)/sigma_new; re-express rollout raw values in current coordinates for clipping",
+    "optimizer": "separate Adam actor/critic lr5e-4 eps1e-5; each gradient norm clipped10; optimizer moment rescale optional and false in frozen v3",
+    "batch": "at least3200 accepted team transitions, finish final episode; five epochs on full padded complete-episode batch, no minibatch or fixed-length sequence chunking",
+    "sources": [
+      "src/algo/MAPPO_new/actor.py:23-49",
+      "src/algo/MAPPO_new/critic.py:24-32",
+      "src/algo/MAPPO_new/critic.py:81-99",
+      "src/algo/MAPPO_new/critic.py:135-141",
+      "src/algo/MAPPO_new/gae.py:39-73",
+      "src/algo/MAPPO_new/mappo.py:132-173",
+      "src/algo/MAPPO_new/mappo.py:221-324",
+      "src/algo/MAPPO_new/value_norm.py:8-12",
+      "src/algo/MAPPO_new/value_norm.py:46-92"
+    ]
+  },
+  "environment_and_evaluation": {
+    "time_limit": "Both frozen configs bootstrap_time_limit=False. Wrapper treats time-limit as terminated. Generic GAE/TD supports truncation bootstrap, but it was disabled in these runs.",
+    "randomization": "Terran marine/marauder/medivac weighted teams .45/.45/.10 (medivac exception handling delegated to SMACv2); start_positions surrounded_and_reflect p=.5 on32x32 map",
+    "ci": "Wilson win-rate95%; percentile bootstrap mean-return95%,10000 resamples",
+    "sources": [
+      "src/envs/smacv2.py:9-62",
+      "src/envs/smacv2.py:185-204",
+      "src/evaluation_metrics.py:32-68"
+    ]
+  },
+  "interpretive_limits": [
+    "The local QFIX fixer is state-conditioned, not full joint-history-conditioned; distinguish stateful IGM from unrestricted history-based completeness claims.",
+    "MAPPO v3 combines debiased EMA ValueNorm and a local PopArt head-rescale path; call it a local implementation, not an exact official baseline reproduction.",
+    "Five MAPPO epochs are five actor and five critic optimizer steps per reported learner update; QFIX has one joint agent/mixer optimizer step per reported update.",
+    "Environment-step counters include only complete accepted episodes; discarded partial episodes cost compute but are excluded.",
+    "No fixed-length RNN chunks or burn-in minibatches are used in the current local implementations."
+  ],
+  "appendix_commands": {
+    "working_directory": "MARL",
+    "set_sc2path_powershell": "$env:SC2PATH = 'E:/BattleNet/StarCraft II'",
+    "qfix_fresh": "python3.11 -m src.train_qfix --env smacv2 --updates 21830 --seed 1 --device cpu --checkpoint-path checkpoints/reproduction_qfix/latest.pt",
+    "mappo_v3_fresh": "python3.11 -m src.algo.MAPPO_new.train --env smacv2 --updates 500 --seed 1 --device cpu --transitions-per-update 3200 --checkpoint-path checkpoints/reproduction_mappo_v3/latest.pt",
+    "qfix_eval": "python3.11 -m src.evaluate_qfix --checkpoint-path checkpoints/qfix/qfix_sum_smacv2_terran_5v5_d7_dense_terminal_seed1/latest.pt --episodes 500 --evaluation-seed 10001 --device cpu --checkpoint-only --output-json evaluation_results/recheck_qfix.json",
+    "mappo_v3_eval": "python3.11 -m src.algo.MAPPO_new.evaluate --checkpoint-path checkpoints/mappo_new/smacv2_terran_5v5_d7_dense_terminal_transitions3200_adamrescale0_seed1/latest.pt --episodes 500 --evaluation-seed 10001 --device cpu --checkpoint-only --output-json evaluation_results/recheck_mappo_v3.json",
+    "resume_note": "Append --resume to the matching training command and raise --updates above the saved update. Fresh examples use separate paths to preserve existing checkpoints. These commands reproduce configuration, not exact trajectories after SC2 restarts.",
+    "sources": [
+      "src/train_qfix.py:557-657",
+      "src/algo/MAPPO_new/train.py:662-740",
+      "src/evaluate_qfix.py:295-321",
+      "src/algo/MAPPO_new/evaluate.py:269-293"
+    ]
+  }
+}

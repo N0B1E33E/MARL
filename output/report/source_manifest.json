@@ -1,0 +1,32 @@
+{
+  "main_document": "main.tex",
+  "optional_extended_document": "report_with_appendix.tex",
+  "overleaf_compiler": "XeLaTeX",
+  "local_compiler": "Tectonic 0.17.0",
+  "verified_pdf_pages": {
+    "main.pdf": 6,
+    "report_with_appendix.pdf": 8
+  },
+  "citations_resolved": 9,
+  "visual_review": "All six main pages and both appendix pages rendered and inspected",
+  "layout_note": "ACM final-column balancing emits a sub-2pt vertical-box warning; inspection shows no clipping or footer overlap",
+  "files": {
+    "main.tex": "974d46589e38c9ac4ef889ba84b213966e1f71990551f9d4800806135ba9ae43",
+    "appendix.tex": "4c60369c05fe54cc77599fd00b2323bc2edd1d47526c80ad77a4968b982e843a",
+    "report_with_appendix.tex": "3c8d174e681eb2d696f5030aa4f11071772a66dee043fd749de7975796babd34",
+    "references.bib": "36b8315199be5b7b1177633250d2282f995a91156aeed245c822a8d19afeb7c7",
+    "README.txt": "7480a9f18898d5446d152f994e82b85aaa867b8e145a3df437fdec08a167768f",
+    "reference_verification.json": "6149617cbef0c56e6fa43f3e1c30b9cca1501da6b158e54469072c1dffb8266b",
+    "figures/conditional_returns.pdf": "e3b504713ef52895f3b0b3da5f743ce23fc1563f935be27884741701914779ba",
+    "figures/frozen_evaluations_and_paper.pdf": "894784488a02a6c4af3eccaf54400b6cde1e4126fd32b1b6bb5fec3ac90365c3",
+    "figures/mappo_revisions_training.pdf": "0f6a53df014a575fcf166b11160af2f505876c2c6b984ebe549a342e60e6caee",
+    "figures/conditional_returns.export.json": "2ec03b1f9dfdc21bb2cde1da5551cdbf63075dd4a43430f45b4008168e850a57",
+    "figures/frozen_evaluations_and_paper.provenance.json": "9e011b7014d0522057ac7c3e1860a2c28c52aa56576486d40e381d0ccc4e8e58",
+    "figures/mappo_revisions_training.export.json": "9ba68f8989a8b8af4ebb21499c6ced844f7cc2089e2c4d3c10956cfb4ebeaafc",
+    "data/conditional_returns.json": "cc844c1068d7e050d1c0f88478ed8c62e09c6023d0bd44911357fab8ea0cc44a",
+    "data/method_audit.json": "3704db33c44ae986204c83157628d064f8d43a3f5d7c6c27f40f549cfb977d27",
+    "data/report_evidence.json": "1b05d675057e2a946f5307a11da54e9f14c8d5575177eb4d65f089ce7337b68f",
+    "data/conditional_returns.csv": "978386374ff2524d806d41b783a912f96534b0725f097254f3e96900d10ba5c5",
+    "data/frozen_evaluations.csv": "7138fd92892da56bb7be6339dec4a88093417d6815a4f28d5e9690cc99d81963"
+  }
+}
