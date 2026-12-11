@@ -1,0 +1,16 @@
+C:\Users\eric1\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Running checkpoint-only MAPPO_new evaluation: 500 greedy episodes per model.
+MAPPO_new evaluation progress: 50/500 completed episodes.
+MAPPO_new evaluation progress: 100/500 completed episodes.
+MAPPO_new evaluation progress: 150/500 completed episodes.
+MAPPO_new evaluation progress: 200/500 completed episodes.
+MAPPO_new evaluation progress: 250/500 completed episodes.
+MAPPO_new evaluation progress: 300/500 completed episodes.
+MAPPO_new evaluation progress: 350/500 completed episodes.
+MAPPO_new evaluation progress: 400/500 completed episodes.
+MAPPO_new evaluation progress: 450/500 completed episodes.
+MAPPO_new evaluation progress: 500/500 completed episodes.
+Checkpoint update 3410, steps 1241274 | 0/500 wins | win_rate 0.0000 | 95% CI [0.0000, 0.0076] | mean_return 0.3076 | bootstrap 95% CI [0.2529, 0.3658] | protocol_restarts 0
+The checkpoint used recurrent greedy argmax actions; protocol restarts rebuild the SMACv2 capability stream.
+Saved evaluation results: E:\NEU\2026\Fall\CS5180\final_project\MARL\evaluation_results\report_revisions_20261210\mappo_v1_update3410_steps1241274_seed10001_episodes500.json
