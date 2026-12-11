@@ -1,0 +1,21 @@
+{
+  "figure": "frozen_evaluations_and_paper",
+  "provisional_size_inches": [
+    6.8,
+    3.2
+  ],
+  "destination": "CS5180 course report; adapt final size to user-supplied template",
+  "sources": [
+    "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\report\\data\\report_evidence.json",
+    "tmp/poster_data/qfix_paper_5v5_terran_winrate.csv",
+    "tmp/poster_data/qfix_paper_5v5_terran_return.csv"
+  ],
+  "matplotlib_version": "3.11.2",
+  "transformations": [
+    "steps divided by 1e6",
+    "win rates multiplied by 100",
+    "no extra smoothing",
+    "negative error extent below machine precision clipped to zero"
+  ],
+  "caption": "Frozen checkpoint evaluations at their actual training budgets, with 500 greedy episodes per checkpoint. Local win-rate whiskers are Wilson 95% intervals and return whiskers are percentile-bootstrap 95% intervals over evaluation episodes for one training seed. The Q+FIX paper mean and band were digitized from the arXiv v1 figure, summarize five training seeds, and use a different evaluation protocol. Endpoints are not connected. The v1 and v2 policies are the saved endpoints after training regression, not the policies at their peak rolling training win rates. This is an unequal-budget descriptive comparison."
+}

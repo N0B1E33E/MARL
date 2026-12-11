@@ -1,0 +1,157 @@
+{
+  "summaries": [
+    {
+      "model": "Q+FIX-sum",
+      "outcome": "win",
+      "n": 367,
+      "mean_return": 18.937898767827885,
+      "median_return": 19.014689412150357,
+      "q25_return": 17.76223776223776,
+      "q75_return": 20.408896279501754,
+      "min_return": 12.148628715034963,
+      "max_return": 27.72738882211539,
+      "source": "evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json"
+    },
+    {
+      "model": "Q+FIX-sum",
+      "outcome": "loss",
+      "n": 133,
+      "mean_return": 10.976056016352072,
+      "median_return": 11.104895104895109,
+      "q25_return": 8.923076923076925,
+      "q75_return": 13.006993006993008,
+      "min_return": 2.3776223776223775,
+      "max_return": 19.28593476835666,
+      "source": "evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v1",
+      "outcome": "win",
+      "n": 0,
+      "mean_return": null,
+      "median_return": null,
+      "q25_return": null,
+      "q75_return": null,
+      "min_return": null,
+      "max_return": null,
+      "source": "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v1",
+      "outcome": "loss",
+      "n": 500,
+      "mean_return": 0.30764373907342657,
+      "median_return": 0.0,
+      "q25_return": 0.0,
+      "q75_return": 0.4773137019230769,
+      "min_return": 0.0,
+      "max_return": 4.783216783216784,
+      "source": "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v2",
+      "outcome": "win",
+      "n": 6,
+      "mean_return": 16.936936936936934,
+      "median_return": 17.117117117117118,
+      "q25_return": 17.11711711711711,
+      "q75_return": 17.117117117117118,
+      "min_return": 13.153153153153152,
+      "max_return": 20.0,
+      "source": "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v2",
+      "outcome": "loss",
+      "n": 494,
+      "mean_return": 4.198772499014069,
+      "median_return": 3.5985096424549545,
+      "q25_return": 1.8486284135698197,
+      "q75_return": 5.940605644707206,
+      "min_return": 0.0,
+      "max_return": 19.45945945945946,
+      "source": "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v3",
+      "outcome": "win",
+      "n": 203,
+      "mean_return": 21.392768051084133,
+      "median_return": 21.5802934301181,
+      "q25_return": 19.999999999999996,
+      "q75_return": 22.51968503937008,
+      "min_return": 14.22865403543307,
+      "max_return": 29.30108882874014,
+      "source": "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v3",
+      "outcome": "loss",
+      "n": 297,
+      "mean_return": 9.474428348859327,
+      "median_return": 9.448818897637796,
+      "q25_return": 7.338582677165351,
+      "q75_return": 12.440944881889761,
+      "min_return": 0.0,
+      "max_return": 19.999999999999996,
+      "source": "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json"
+    }
+  ],
+  "mixture_identity": "mean_return = p_win * mean_return_given_win + (1-p_win) * mean_return_given_loss",
+  "mixture_checks": [
+    {
+      "model": "Q+FIX-sum",
+      "p_win": 0.734,
+      "p_loss": 0.266,
+      "win_weighted_contribution": 13.900417695585668,
+      "loss_weighted_contribution": 2.919630900349651,
+      "reconstructed_mean_return": 16.82004859593532,
+      "reported_mean_return": 16.820048595935322,
+      "absolute_residual": 3.552713678800501e-15
+    },
+    {
+      "model": "MAPPO v1",
+      "p_win": 0.0,
+      "p_loss": 1.0,
+      "win_weighted_contribution": 0.0,
+      "loss_weighted_contribution": 0.30764373907342657,
+      "reconstructed_mean_return": 0.30764373907342657,
+      "reported_mean_return": 0.3076437390734265,
+      "absolute_residual": 5.551115123125783e-17
+    },
+    {
+      "model": "MAPPO v2",
+      "p_win": 0.012,
+      "p_loss": 0.988,
+      "win_weighted_contribution": 0.20324324324324322,
+      "loss_weighted_contribution": 4.1483872290259,
+      "reconstructed_mean_return": 4.351630472269143,
+      "reported_mean_return": 4.351630472269144,
+      "absolute_residual": 8.881784197001252e-16
+    },
+    {
+      "model": "MAPPO v3",
+      "p_win": 0.406,
+      "p_loss": 0.594,
+      "win_weighted_contribution": 8.685463828740158,
+      "loss_weighted_contribution": 5.62781043922244,
+      "reconstructed_mean_return": 14.313274267962598,
+      "reported_mean_return": 14.313274267962603,
+      "absolute_residual": 5.329070518200751e-15
+    }
+  ],
+  "quantile_method": "Linear interpolation between sorted values at index (n-1)*p",
+  "empty_group_convention": "An outcome with n=0 has null summary statistics and zero weighted contribution; no outcome distribution is inferred",
+  "interpretation": [
+    "These are descriptive summaries of the same 500 completed episodes per checkpoint",
+    "Positive loss returns and varying win-conditional returns affect the overall mean separately from win frequency",
+    "The retained records lack damage, kill, team-composition and per-step reward breakdowns; specific combat behavior cannot be inferred",
+    "MAPPO v1 has no wins and v2 has only six wins; avoid smooth density estimates that suggest strong distributional evidence for those groups"
+  ],
+  "source_sha256": {
+    "evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json": "c7377e34416dff775701adbfa55634d1bdd04dcf1187cc2f789b6acc2d7af85f",
+    "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json": "0310748effcd0c657e7c457c200b5b9937fa8eecc9928093737e60950434ab5f",
+    "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json": "310718169afb50326af2de2fe5e07036f790000226979dccba72c8cb8a88d4de",
+    "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json": "72ee47d0a08c18d50be3c09f7bda5319af487e641226ef6f6ce817b1bb2a3bc2"
+  }
+}

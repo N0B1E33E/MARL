@@ -1,0 +1,449 @@
+{
+  "report_brief": {
+    "language": "English",
+    "main_text_pages": "5-6 page main report, with a separate optional reproducibility appendix",
+    "format": "Overleaf LaTeX, ACM sigconf nonacm structure from the uploaded CS6120 report",
+    "writing_style": "Plain English, direct first-person sole-author voice, natural relative clauses; do not copy the template's prose style",
+    "author": "Eric Chen",
+    "email": "chen.zeyu@northeastern.edu",
+    "course": "CS5180",
+    "instructor": "Robert Platt",
+    "semester": "Fall 2026",
+    "emphasis": "Implementation and empirical results, including detailed recurrent MAPPO v1/v2/v3 iteration",
+    "unequal_budget_reason_user_confirmed": "Repeated MAPPO restarts and repairs, compute and runtime constraints",
+    "reflection_choices": [
+      "A: policy/value-mask semantics",
+      "E: experimental limitations",
+      "F: matched budgets, multiple seeds and controlled ablations",
+      "C: value normalization and numerical diagnosis"
+    ]
+  },
+  "frozen_evaluations": [
+    {
+      "model": "Q+FIX-sum",
+      "checkpoint_update": 21830,
+      "environment_steps": 8796203,
+      "evaluation_seed": 10001,
+      "episodes": 500,
+      "wins": 367,
+      "win_rate": 0.734,
+      "win_rate_ci_low": 0.6935922104844646,
+      "win_rate_ci_high": 0.770839598179529,
+      "mean_return": 16.820048595935322,
+      "mean_return_ci_low": 16.419852784910407,
+      "mean_return_ci_high": 17.21514524045291,
+      "protocol_restarts": 0,
+      "source": "evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v1",
+      "checkpoint_update": 3410,
+      "environment_steps": 1241274,
+      "evaluation_seed": 10001,
+      "episodes": 500,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_ci_low": 4.336808689942018e-19,
+      "win_rate_ci_high": 0.007624340461552241,
+      "mean_return": 0.3076437390734265,
+      "mean_return_ci_low": 0.2528575768957605,
+      "mean_return_ci_high": 0.36578526346700174,
+      "protocol_restarts": 0,
+      "source": "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v2",
+      "checkpoint_update": 5600,
+      "environment_steps": 2169704,
+      "evaluation_seed": 10001,
+      "episodes": 500,
+      "wins": 6,
+      "win_rate": 0.012,
+      "win_rate_ci_low": 0.005510995174027703,
+      "win_rate_ci_high": 0.025930361116447292,
+      "mean_return": 4.351630472269144,
+      "mean_return_ci_low": 4.051063730380772,
+      "mean_return_ci_high": 4.662667059931025,
+      "protocol_restarts": 0,
+      "source": "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json"
+    },
+    {
+      "model": "MAPPO v3",
+      "checkpoint_update": 500,
+      "environment_steps": 1613489,
+      "evaluation_seed": 10001,
+      "episodes": 500,
+      "wins": 203,
+      "win_rate": 0.406,
+      "win_rate_ci_low": 0.3638304421340635,
+      "win_rate_ci_high": 0.4496029338727085,
+      "mean_return": 14.313274267962603,
+      "mean_return_ci_low": 13.712933599517102,
+      "mean_return_ci_high": 14.899182023945002,
+      "protocol_restarts": 0,
+      "source": "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json"
+    }
+  ],
+  "conditional_return_analysis": {
+    "summaries": [
+      {
+        "model": "Q+FIX-sum",
+        "outcome": "win",
+        "n": 367,
+        "mean_return": 18.937898767827885,
+        "median_return": 19.014689412150357,
+        "q25_return": 17.76223776223776,
+        "q75_return": 20.408896279501754,
+        "min_return": 12.148628715034963,
+        "max_return": 27.72738882211539,
+        "source": "evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json"
+      },
+      {
+        "model": "Q+FIX-sum",
+        "outcome": "loss",
+        "n": 133,
+        "mean_return": 10.976056016352072,
+        "median_return": 11.104895104895109,
+        "q25_return": 8.923076923076925,
+        "q75_return": 13.006993006993008,
+        "min_return": 2.3776223776223775,
+        "max_return": 19.28593476835666,
+        "source": "evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json"
+      },
+      {
+        "model": "MAPPO v1",
+        "outcome": "win",
+        "n": 0,
+        "mean_return": null,
+        "median_return": null,
+        "q25_return": null,
+        "q75_return": null,
+        "min_return": null,
+        "max_return": null,
+        "source": "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json"
+      },
+      {
+        "model": "MAPPO v1",
+        "outcome": "loss",
+        "n": 500,
+        "mean_return": 0.30764373907342657,
+        "median_return": 0.0,
+        "q25_return": 0.0,
+        "q75_return": 0.4773137019230769,
+        "min_return": 0.0,
+        "max_return": 4.783216783216784,
+        "source": "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json"
+      },
+      {
+        "model": "MAPPO v2",
+        "outcome": "win",
+        "n": 6,
+        "mean_return": 16.936936936936934,
+        "median_return": 17.117117117117118,
+        "q25_return": 17.11711711711711,
+        "q75_return": 17.117117117117118,
+        "min_return": 13.153153153153152,
+        "max_return": 20.0,
+        "source": "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json"
+      },
+      {
+        "model": "MAPPO v2",
+        "outcome": "loss",
+        "n": 494,
+        "mean_return": 4.198772499014069,
+        "median_return": 3.5985096424549545,
+        "q25_return": 1.8486284135698197,
+        "q75_return": 5.940605644707206,
+        "min_return": 0.0,
+        "max_return": 19.45945945945946,
+        "source": "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json"
+      },
+      {
+        "model": "MAPPO v3",
+        "outcome": "win",
+        "n": 203,
+        "mean_return": 21.392768051084133,
+        "median_return": 21.5802934301181,
+        "q25_return": 19.999999999999996,
+        "q75_return": 22.51968503937008,
+        "min_return": 14.22865403543307,
+        "max_return": 29.30108882874014,
+        "source": "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json"
+      },
+      {
+        "model": "MAPPO v3",
+        "outcome": "loss",
+        "n": 297,
+        "mean_return": 9.474428348859327,
+        "median_return": 9.448818897637796,
+        "q25_return": 7.338582677165351,
+        "q75_return": 12.440944881889761,
+        "min_return": 0.0,
+        "max_return": 19.999999999999996,
+        "source": "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json"
+      }
+    ],
+    "mixture_identity": "mean_return = p_win * mean_return_given_win + (1-p_win) * mean_return_given_loss",
+    "mixture_checks": [
+      {
+        "model": "Q+FIX-sum",
+        "p_win": 0.734,
+        "p_loss": 0.266,
+        "win_weighted_contribution": 13.900417695585668,
+        "loss_weighted_contribution": 2.919630900349651,
+        "reconstructed_mean_return": 16.82004859593532,
+        "reported_mean_return": 16.820048595935322,
+        "absolute_residual": 3.552713678800501e-15
+      },
+      {
+        "model": "MAPPO v1",
+        "p_win": 0.0,
+        "p_loss": 1.0,
+        "win_weighted_contribution": 0.0,
+        "loss_weighted_contribution": 0.30764373907342657,
+        "reconstructed_mean_return": 0.30764373907342657,
+        "reported_mean_return": 0.3076437390734265,
+        "absolute_residual": 5.551115123125783e-17
+      },
+      {
+        "model": "MAPPO v2",
+        "p_win": 0.012,
+        "p_loss": 0.988,
+        "win_weighted_contribution": 0.20324324324324322,
+        "loss_weighted_contribution": 4.1483872290259,
+        "reconstructed_mean_return": 4.351630472269143,
+        "reported_mean_return": 4.351630472269144,
+        "absolute_residual": 8.881784197001252e-16
+      },
+      {
+        "model": "MAPPO v3",
+        "p_win": 0.406,
+        "p_loss": 0.594,
+        "win_weighted_contribution": 8.685463828740158,
+        "loss_weighted_contribution": 5.62781043922244,
+        "reconstructed_mean_return": 14.313274267962598,
+        "reported_mean_return": 14.313274267962603,
+        "absolute_residual": 5.329070518200751e-15
+      }
+    ],
+    "quantile_method": "Linear interpolation between sorted values at index (n-1)*p",
+    "empty_group_convention": "An outcome with n=0 has null summary statistics and zero weighted contribution; no outcome distribution is inferred",
+    "interpretation": [
+      "These are descriptive summaries of the same 500 completed episodes per checkpoint",
+      "Positive loss returns and varying win-conditional returns affect the overall mean separately from win frequency",
+      "The retained records lack damage, kill, team-composition and per-step reward breakdowns; specific combat behavior cannot be inferred",
+      "MAPPO v1 has no wins and v2 has only six wins; avoid smooth density estimates that suggest strong distributional evidence for those groups"
+    ],
+    "source_sha256": {
+      "evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json": "c7377e34416dff775701adbfa55634d1bdd04dcf1187cc2f789b6acc2d7af85f",
+      "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json": "0310748effcd0c657e7c457c200b5b9937fa8eecc9928093737e60950434ab5f",
+      "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json": "310718169afb50326af2de2fe5e07036f790000226979dccba72c8cb8a88d4de",
+      "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json": "72ee47d0a08c18d50be3c09f7bda5319af487e641226ef6f6ce817b1bb2a3bc2"
+    }
+  },
+  "training_revisions": [
+    {
+      "model": "MAPPO v1",
+      "source": "tmp/poster_data/mappo_v1.csv",
+      "logged_rows": 342,
+      "segments": 1,
+      "peak_rolling_win_rate": 0.36,
+      "peak_update": 2180,
+      "peak_environment_steps": 785198,
+      "peak_scope": "Maximum among the saved CSV rows, not necessarily the maximum over all training updates",
+      "checkpoint_best_training_window": {
+        "source": "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json",
+        "available": false,
+        "update": null,
+        "rolling_win_rate": null,
+        "rolling_mean_return": null,
+        "note": "Metadata from the evaluated checkpoint; distinct from peaks among sampled CSV log rows"
+      },
+      "endpoint_update": 3410,
+      "endpoint_environment_steps": 1241274,
+      "endpoint_rolling_win_rate": 0.0,
+      "endpoint_rolling_return": 0.6232893880208334,
+      "max_logged_critic_loss": 33.693904876708984,
+      "median_environment_steps_between_logged_points": 3647,
+      "window_overlap": {
+        "same_segment_adjacent_pairs": 341,
+        "overlapping_pairs": 341,
+        "disjoint_pairs": 0,
+        "min_new_episodes_between_points": 72,
+        "max_new_episodes_between_points": 80,
+        "method": "Compare inclusive last-100-episode ranges; exclude pairs across logging gaps"
+      },
+      "sampling_note": "Trailing windows of up to 100 training episodes; all same-segment adjacent saved windows overlap"
+    },
+    {
+      "model": "MAPPO v2",
+      "source": "tmp/poster_data/mappo_v2_popart.csv",
+      "logged_rows": 548,
+      "segments": 2,
+      "peak_rolling_win_rate": 0.54,
+      "peak_update": 4270,
+      "peak_environment_steps": 1645629,
+      "peak_scope": "Maximum among the saved CSV rows, not necessarily the maximum over all training updates",
+      "checkpoint_best_training_window": {
+        "source": "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json",
+        "available": false,
+        "update": null,
+        "rolling_win_rate": null,
+        "rolling_mean_return": null,
+        "note": "Metadata from the evaluated checkpoint; distinct from peaks among sampled CSV log rows"
+      },
+      "endpoint_update": 5600,
+      "endpoint_environment_steps": 2169704,
+      "endpoint_rolling_win_rate": 0.01,
+      "endpoint_rolling_return": 4.651384145375845,
+      "max_logged_critic_loss": 5.027933025360108,
+      "median_environment_steps_between_logged_points": 3875.0,
+      "window_overlap": {
+        "same_segment_adjacent_pairs": 546,
+        "overlapping_pairs": 546,
+        "disjoint_pairs": 0,
+        "min_new_episodes_between_points": 80,
+        "max_new_episodes_between_points": 80,
+        "method": "Compare inclusive last-100-episode ranges; exclude pairs across logging gaps"
+      },
+      "sampling_note": "Trailing windows of up to 100 training episodes; all same-segment adjacent saved windows overlap"
+    },
+    {
+      "model": "MAPPO v3",
+      "source": "tmp/poster_data/mappo_v3_fixed.csv",
+      "logged_rows": 51,
+      "segments": 1,
+      "peak_rolling_win_rate": 0.43,
+      "peak_update": 500,
+      "peak_environment_steps": 1613489,
+      "peak_scope": "Maximum among the saved CSV rows, not necessarily the maximum over all training updates",
+      "checkpoint_best_training_window": {
+        "source": "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json",
+        "available": true,
+        "update": 449,
+        "rolling_win_rate": 0.5,
+        "rolling_mean_return": 18.053858125703826,
+        "note": "Metadata from the evaluated checkpoint; distinct from peaks among sampled CSV log rows"
+      },
+      "endpoint_update": 500,
+      "endpoint_environment_steps": 1613489,
+      "endpoint_rolling_win_rate": 0.43,
+      "endpoint_rolling_return": 14.826036078986222,
+      "max_logged_critic_loss": 0.7591600775718689,
+      "median_environment_steps_between_logged_points": 32273.5,
+      "window_overlap": {
+        "same_segment_adjacent_pairs": 50,
+        "overlapping_pairs": 0,
+        "disjoint_pairs": 50,
+        "min_new_episodes_between_points": 670,
+        "max_new_episodes_between_points": 754,
+        "method": "Compare inclusive last-100-episode ranges; exclude pairs across logging gaps"
+      },
+      "sampling_note": "Trailing windows of up to 100 training episodes; all adjacent saved windows are disjoint; disjointness does not establish statistical independence"
+    }
+  ],
+  "v3_update250_260_window_comparison": {
+    "source": "tmp/poster_data/mappo_v3_fixed.csv",
+    "windows": [
+      {
+        "update": 250,
+        "environment_steps": 806797,
+        "completed_episodes": 18241,
+        "window_first_episode": 18142,
+        "window_last_episode": 18241,
+        "rolling_win_rate": 0.27,
+        "rolling_mean_return": 8.847502115885417
+      },
+      {
+        "update": 260,
+        "environment_steps": 839045,
+        "completed_episodes": 18977,
+        "window_first_episode": 18878,
+        "window_last_episode": 18977,
+        "rolling_win_rate": 0.16,
+        "rolling_mean_return": 11.521567036786418
+      }
+    ],
+    "new_completed_episodes": 736,
+    "overlap": false,
+    "note": "Return increases while win rate falls between two disjoint training windows under different policies"
+  },
+  "approximate_paper_comparison": {
+    "environment_steps": 1613489,
+    "paper_win_rate": 0.503236864625809,
+    "paper_mean_return": 14.26824580888644,
+    "paper_minus_local_mappo_percentage_points": 9.723686462580893,
+    "method": "Linear interpolation between digitized SVG points at 1.6M and 1.7M steps",
+    "limitation": "Five-training-seed paper curve versus one local checkpoint evaluated over 500 episodes; uncertainty definitions differ"
+  },
+  "historical_console_reported_ab": [
+    {
+      "model": "Q+FIX-sum",
+      "update": 2410,
+      "environment_steps": 857092,
+      "episodes_per_arm": 200,
+      "trained_wins": 69,
+      "baseline_wins": 0,
+      "trained_mean_return": 13.8278,
+      "baseline_mean_return": 1.4781
+    },
+    {
+      "model": "Basic feedforward MAPPO",
+      "update": 11630,
+      "environment_steps": 2977280,
+      "episodes_per_arm": 200,
+      "trained_wins": 41,
+      "baseline_wins": 0,
+      "trained_mean_return": 9.6324,
+      "baseline_mean_return": 0.347
+    }
+  ],
+  "historical_ab_provenance": "User-provided console-output transcripts in this conversation; raw per-episode records not found locally",
+  "project_scope_history": {
+    "proposal_source": "../Final Project Proposal.pdf",
+    "proposed": "QMIX and MAPPO on SMACv2 and a small benchmark such as Dec-Tiger",
+    "completed_report_scope": "Q+FIX-sum and MAPPO on SMACv2 Terran 5v5, with three recurrent MAPPO revisions",
+    "note": "Describe the final implemented scope accurately; do not present the proposed additional benchmark as completed"
+  },
+  "implementation_checks": [
+    {
+      "name": "test_death_value_is_trained_and_included_in_value_norm",
+      "passed": true
+    },
+    {
+      "name": "test_value_norm_update_preserves_raw_critic_predictions",
+      "passed": true
+    },
+    {
+      "name": "test_adam_state_rescale_ablation[False]",
+      "passed": true
+    },
+    {
+      "name": "test_adam_state_rescale_ablation[True]",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "evaluation_results/poster/qfix_update21830_steps8796203_seed10001_episodes500.json": "c7377e34416dff775701adbfa55634d1bdd04dcf1187cc2f789b6acc2d7af85f",
+    "evaluation_results/report_revisions_20261210/mappo_v1_update3410_steps1241274_seed10001_episodes500.json": "0310748effcd0c657e7c457c200b5b9937fa8eecc9928093737e60950434ab5f",
+    "evaluation_results/report_revisions_20261210/mappo_v2_update5600_steps2169704_seed10001_episodes500.json": "310718169afb50326af2de2fe5e07036f790000226979dccba72c8cb8a88d4de",
+    "evaluation_results/poster/mappo_update500_steps1613489_seed10001_episodes500.json": "72ee47d0a08c18d50be3c09f7bda5319af487e641226ef6f6ce817b1bb2a3bc2",
+    "tmp/poster_data/mappo_v1.csv": "68bebc1880c6c020502ad1f3c1b60da75f399bb0e09cb2f5ee3a7abbc5623220",
+    "tmp/poster_data/mappo_v2_popart.csv": "00b9bad0dede6ad9ba394f0a148c119b88d98cef549b41d0ba44962b3f604c59",
+    "tmp/poster_data/mappo_v3_fixed.csv": "e3b223eea26e3bf3e212a9e9115d77e0268664d431cd36fd5d9cd817985a87be",
+    "tmp/poster_data/qfix_paper_5v5_terran_winrate.csv": "b29d93436373f0840698d12c75baba9c4a3b6cccb7997fc41635c65318d10351",
+    "tmp/poster_data/qfix_paper_5v5_terran_return.csv": "f73da5258aa86261f485ad39f123e5fd26057bd252050783cadd250d4f3afb17"
+  },
+  "interpretation": [
+    "v1/v2 500-episode evaluations use endpoint checkpoints after observed regression; peak training windows are different policies",
+    "v3 500-episode evaluation uses frozen latest.pt at update 500, not best.pt",
+    "Multiple changes between revisions prevent single-factor causal attribution",
+    "Logging intervals differ across revisions; visual smoothness is not a direct comparison of training variance",
+    "Adjacent saved windows overlap in v1/v2 within continuous segments and are disjoint in v3",
+    "v3 sampled-log peak is 43%, while checkpoint best-window metadata records 50% at update 449",
+    "v3 was frozen before the environment-step count at which v2 collapsed; sustained long-run stability is not established",
+    "Local evaluation intervals characterize episode sampling for one trained seed, not variation across training seeds",
+    "500-episode checkpoint-only evaluations have no untrained baseline arm",
+    "Different environment-step budgets prevent a matched-budget local ranking"
+  ]
+}

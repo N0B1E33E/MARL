@@ -1,0 +1,181 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "pdf",
+      "kind": "vector-container",
+      "path": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\report\\figures\\mappo_revisions_training.pdf",
+      "size_bytes": 49939
+    },
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\report\\figures\\mappo_revisions_training.png",
+      "size_bytes": 301870
+    }
+  ],
+  "provenance": {
+    "alt_text": "Two line plots compare trailing training win rate and mean return across three MAPPO revisions. v1 improves and later collapses near 1.24 million steps; v2 reaches a higher intermediate win rate and falls near 2.17 million steps; v3 ends at 1.61 million steps with a 43 percent trailing training win rate. The early v2 logging gap is left unconnected. Each revision has one training seed.",
+    "caption_note": "These are rolling training statistics, separate from the 500-episode greedy evaluations. Adjacent logged windows overlap for v1/v2 and are disjoint for v3. Logging intervals differ: median spacing is approximately 3.6-3.9k environment steps for v1/v2 and 32.3k for v3, excluding the retained v2 logging gap. All saved points are plotted without additional smoothing; apparent curve smoothness is not a variance comparison. The revisions combine multiple changes and are not single-factor ablations.",
+    "estimator": "Saved rolling mean over the most recent up to 100 completed training episodes.",
+    "intended_width_inches": 6.8,
+    "interpolation": "Straight line segments connect adjacent saved observations within each observed segment only.",
+    "logging_interval_caution": "Saved-point median spacing differs: v1 3,647 steps; v2 3,875 steps; v3 32,273.5 steps. v3 is sampled about 8-9 times less frequently in environment steps. Visual smoothness must not be interpreted as a comparison of training variance or as causal evidence of improved stability.",
+    "missing_data": "Each segment_id is plotted separately; no line bridges the v2 logging gap.",
+    "palette": [
+      {
+        "color": "#666666",
+        "contrast_on_white": 5.741836481454148,
+        "linestyle": "--",
+        "marker": "o",
+        "revision": "v1"
+      },
+      {
+        "color": "#AA3377",
+        "contrast_on_white": 6.088506014868377,
+        "linestyle": "-.",
+        "marker": "s",
+        "revision": "v2"
+      },
+      {
+        "color": "#D55E00",
+        "contrast_on_white": 3.8671837898669135,
+        "linestyle": "-",
+        "marker": "^",
+        "revision": "v3"
+      }
+    ],
+    "publisher": "None; no journal-specific compliance claimed.",
+    "purpose": "Two-column-width training figure in the ACM-format CS5180 course report.",
+    "replication": "One local training seed per revision. Adjacent logged v1/v2 windows overlap; adjacent logged v3 windows are disjoint. All observations still come from evolving policies in one run per revision.",
+    "scope": "Implementation revisions, not a controlled single-factor ablation or greedy evaluation.",
+    "smoothing": "None added; all saved observations are plotted.",
+    "source_data": [
+      {
+        "adjacent_logged_window_pairs": 341,
+        "adjacent_overlapping_window_pairs": 341,
+        "completed_episodes_between_logged_points_min_max": [
+          72,
+          80
+        ],
+        "endpoint": {
+          "episodes": 27280,
+          "mean_return": 0.6232893880208334,
+          "segment": 1,
+          "steps": 1241274,
+          "update": 3410,
+          "win_rate_percent": 0.0
+        },
+        "logging_interval_definition": "Median spacing of consecutive saved observations within each segment; missing-data gaps are excluded.",
+        "maximum_observed_training_win_rate": 36.0,
+        "median_environment_steps_between_saved_points": 3647,
+        "overlap_definition": "Two trailing 100-episode windows overlap when fewer than 100 new episodes separate their logged endpoints; only within-segment pairs are counted.",
+        "path": "tmp\\poster_data\\mappo_v1.csv",
+        "record_count": 342,
+        "revision": "v1",
+        "segment_gaps": [],
+        "segment_ids": [
+          1
+        ],
+        "sha256": "68bebc1880c6c020502ad1f3c1b60da75f399bb0e09cb2f5ee3a7abbc5623220"
+      },
+      {
+        "adjacent_logged_window_pairs": 546,
+        "adjacent_overlapping_window_pairs": 546,
+        "completed_episodes_between_logged_points_min_max": [
+          80,
+          80
+        ],
+        "endpoint": {
+          "episodes": 44800,
+          "mean_return": 4.651384145375845,
+          "segment": 2,
+          "steps": 2169704,
+          "update": 5600,
+          "win_rate_percent": 1.0
+        },
+        "logging_interval_definition": "Median spacing of consecutive saved observations within each segment; missing-data gaps are excluded.",
+        "maximum_observed_training_win_rate": 54.0,
+        "median_environment_steps_between_saved_points": 3875.0,
+        "overlap_definition": "Two trailing 100-episode windows overlap when fewer than 100 new episodes separate their logged endpoints; only within-segment pairs are counted.",
+        "path": "tmp\\poster_data\\mappo_v2_popart.csv",
+        "record_count": 548,
+        "revision": "v2",
+        "segment_gaps": [
+          {
+            "last_observed_step": 436,
+            "last_observed_update": 1,
+            "next_observed_step": 47884,
+            "next_observed_update": 140
+          }
+        ],
+        "segment_ids": [
+          1,
+          2
+        ],
+        "sha256": "00b9bad0dede6ad9ba394f0a148c119b88d98cef549b41d0ba44962b3f604c59"
+      },
+      {
+        "adjacent_logged_window_pairs": 50,
+        "adjacent_overlapping_window_pairs": 0,
+        "completed_episodes_between_logged_points_min_max": [
+          670,
+          754
+        ],
+        "endpoint": {
+          "episodes": 35886,
+          "mean_return": 14.826036078986222,
+          "segment": 1,
+          "steps": 1613489,
+          "update": 500,
+          "win_rate_percent": 43.0
+        },
+        "logging_interval_definition": "Median spacing of consecutive saved observations within each segment; missing-data gaps are excluded.",
+        "maximum_observed_training_win_rate": 43.0,
+        "median_environment_steps_between_saved_points": 32273.5,
+        "overlap_definition": "Two trailing 100-episode windows overlap when fewer than 100 new episodes separate their logged endpoints; only within-segment pairs are counted.",
+        "path": "tmp\\poster_data\\mappo_v3_fixed.csv",
+        "record_count": 51,
+        "revision": "v3",
+        "segment_gaps": [],
+        "segment_ids": [
+          1
+        ],
+        "sha256": "e3b223eea26e3bf3e212a9e9115d77e0268664d431cd36fd5d9cd817985a87be"
+      }
+    ],
+    "transformations": [
+      "environment_steps divided by 1,000,000",
+      "recent_win_rate multiplied by 100"
+    ],
+    "uncertainty": "No training-seed interval estimated from a single training trajectory per revision.",
+    "variables": {
+      "left_y": "Win rate in trailing training episodes, expressed as a percentage.",
+      "right_y": "Mean undiscounted episode return in the same trailing training window.",
+      "x": "Accepted team-environment transitions, expressed in millions."
+    }
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 300.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      6.8,
+      3.35
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "tiff_rgb": false,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0"
+  },
+  "warnings": []
+}

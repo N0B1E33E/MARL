@@ -1,0 +1,249 @@
+% CS5180 final project report. Overleaf: XeLaTeX, main.tex.
+% Compile report_with_appendix.tex to include the reproducibility appendix.
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\qfix}{Q+FIX-sum}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\lstset{basicstyle=\ttfamily\scriptsize,commentstyle=\upshape,breaklines=true,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,frame=single,framerule=0.3pt}
+
+\begin{document}
+\title{IGM Value Factorization and Policy Optimization in SMACv2}
+\subtitle{Reproducing Q+FIX-sum and Developing Recurrent MAPPO}
+\author{Eric Chen}
+\email{chen.zeyu@northeastern.edu}
+\renewcommand{\shortauthors}{Eric Chen}
+
+\begin{abstract}
+I implement Q+FIX-sum and recurrent MAPPO on SMACv2 Terran 5v5 to study value factorization and direct policy optimization. In 500 greedy evaluation episodes, Q+FIX-sum wins 73.4\% after 8.80 million environment steps, while the final MAPPO revision wins 40.6\% after 1.61 million steps. Three MAPPO revisions reveal implementation problems that can hide behind ordinary training metrics. Version 1 develops a value-normalizer mean of about $-8\times10^{14}$ along a feedback path that connects raw predictions, bootstrapped targets, and normalization statistics. Version 2 keeps the value scale smaller but leaves death-state values without direct supervision, even though they enter the last alive step's bootstrap target. Version 3 separates policy and value masks and revises normalization and batch collection. Its evaluation improves over the saved v1/v2 endpoints, which win 0.0\% and 1.2\%. Splitting evaluation returns by outcome also shows that losses earn substantial reward and that winning returns vary. These findings support concrete diagnostic checks; the single-seed, unequal-budget comparison remains descriptive.
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+\noindent\textbf{Course:} CS5180 \quad \textbf{Instructor:} Robert Platt \quad \textbf{Semester:} Fall 2026
+
+\section{Introduction}
+Cooperative multi-agent reinforcement learning requires local decisions that lead to a shared outcome. In SMACv2, each agent controls one StarCraft II unit, which observes only part of the battle, while the team receives a common reward. I compare \qfix{}, which factorizes a joint action value, with recurrent MAPPO, which directly trains decentralized policies using a centralized critic.
+
+The Individual-Global-Max (IGM) condition motivated this comparison: it links individual greedy actions to the greedy joint action in a value-factorization model. The original proposal included QMIX and a second environment; the completed project focuses on \qfix{} and MAPPO on Terran 5v5. The observed performance difference is one part of the study, while the failures that appeared during MAPPO training provide a closer view of implementation behavior.
+
+A basic feedforward MAPPO model learned to win some battles, but two recurrent revisions later lost much of their performance. I traced the problems through value normalization, bootstrap targets, and loss masks, then added tests for death-state supervision and value-preserving output updates. The report combines this diagnosis with training histories and 500-episode evaluations of saved checkpoints. Runtime recovery and checkpoint support made it possible to continue experiments after StarCraft II failures.
+
+\section{Related Work}
+Value-Decomposition Networks (VDN) add individual utilities to form a team value~\cite{sunehag2018vdn}. QMIX extends this idea with a monotonic mixer~\cite{rashid2018qmix}. Both support decentralized greedy action selection but restrict the joint values that they can represent. QFIX adds a fixing network to a base decomposition~\cite{baisero2026qfix}. I use its additive \qfix{} variant and refer to the authors' released implementation~\cite{baisero2025qfixcode}.
+
+MAPPO applies PPO to cooperative tasks with centralized value learning and local action selection~\cite{yu2022mappo,schulman2017ppo}. Its study examines value normalization and death masking, which are central to the revisions here. Generalized Advantage Estimation (GAE) provides advantage targets~\cite{schulman2016gae}, while PopArt preserves raw predictions when target normalization changes~\cite{vanhasselt2016popart}.
+
+SMACv2 randomizes team composition and initial positions, which reduces the usefulness of a fixed action sequence~\cite{ellis2023smacv2}. This project uses its Terran 5v5 scenario.
+
+\section{Method}
+This section describes the implemented \qfix{} model and the final MAPPO version, v3. Table~\ref{tab:versions} summarizes changes from v1 and v2.
+\subsection{Shared Task and Decentralized Execution}
+Let $s_t$ be the global state, $o_{i,t}$ the observation of agent $i$, and $h_{i,t}$ its local observation--action history. All five agents receive the same team reward $r_t$. Both methods share network parameters across agents, but each agent has its own recurrent hidden state. Their inputs include local observations, the previous action, and a one-hot agent ID. An availability mask removes actions that cannot be taken. Global state is used by the mixer or critic during training; it is not required for decentralized action selection.
+
+IGM means that the joint greedy actions agree with combinations of the individual greedy actions. With ties treated as sets, this is
+\begin{equation}
+ \argmax_{\mathbf a} Q_{\mathrm{tot}}(\mathbf h,\mathbf a)
+ = \prod_i \argmax_{a_i} Q_i(h_i,a_i).
+\end{equation}
+MAPPO trains its actor directly without imposing this value-factorization constraint.
+
+\subsection{Q+FIX-sum}
+For each agent, define a utility advantage over the currently available actions:
+\begin{equation}
+ A_i(h_i,a_i)=Q_i(h_i,a_i)-\max_{a_i'\in\mathcal A_i^{\mathrm{avail}}}Q_i(h_i,a_i').
+\end{equation}
+The local mixer uses the state-conditioned additive form
+\begin{equation}\label{eq:qfix}
+ Q_{\mathrm{tot}}=\sum_i Q_i(h_i,a_i)
+ + w(s,\mathbf a)\,\sg\!\left[\sum_i A_i(h_i,a_i)\right]+b(s),
+\end{equation}
+where $\sg$ keeps the forward value but stops its gradient. The code parameterizes $w=|\widetilde w+1|-1+10^{-10}$, which is intended to enforce $w>-1$. For fixed history and state, the forward value is $\sum_i\max Q_i+b+(1+w)\sum_i A_i$. Each $A_i\leq0$; if $1+w>0$, the maximum occurs exactly when every agent chooses a greedy action. This is the state-conditioned construction. The optional appendix discusses its floating-point boundary.
+
+The implementation uses recurrent agent utilities, an episode replay buffer, double-Q action selection, and TD($\lambda$) targets. The online utilities select the next greedy actions, while target networks evaluate them. Training minimizes the masked squared difference between the mixed value and its target. Exploration uses $\epsilon$-greedy actions; evaluation sets $\epsilon=0$. Detaching the advantages changes gradient flow through the fixing branch, which is separate from the forward IGM argument.
+
+\subsection{Recurrent MAPPO}
+The actor uses LayerNorm, a linear layer with ReLU, a 64-unit GRUCell, and an action-output layer. Its 98 inputs combine observation (82), previous action (11), and agent ID (5). The feedforward critic has two 64-unit hidden layers and takes $x_{i,t}=[s_t,o_{i,t},u_{i,t},\mathrm{ID}_i]$, where $u_{i,t}$ is the availability vector. These $120+82+11+5=218$ features define the input to $V_\phi(x_{i,t})$. Its target is remaining team return, which can stay nonzero after agent $i$ dies.
+
+For a team terminal flag $d_t$, the temporal-difference residual and GAE are
+\begin{align}
+ \delta_{i,t}&=r_t+\gamma(1-d_t)V_\phi(x_{i,t+1})-V_\phi(x_{i,t}),\label{eq:td}\\
+ \hat A_{i,t}&=\delta_{i,t}+\gamma\lambda(1-d_t)\hat A_{i,t+1},
+\end{align}
+where $d_t=1$ at a team outcome or the 200-step limit, as configured in these runs. This stops both bootstrapping and GAE recursion. Agent death alone leaves the team episode active. The value target is $\hat R_{i,t}=\hat A_{i,t}+V_\phi(x_{i,t})$.
+
+Advantages are standardized over valid, alive-agent entries as $\widetilde A=(\hat A-\mu_A)/\sqrt{\operatorname{Var}(\hat A)+10^{-8}}$, using population variance. With policy ratio $\rho_{i,t}=\pi_\theta(a_{i,t}\mid h_{i,t})/\pi_{\mathrm{old}}(a_{i,t}\mid h_{i,t})$, the actor minimizes
+\begin{equation}\label{eq:ppo}
+ L_\pi=-\mathbb E_{m_\pi}\!\left[
+ \min\!\left(\rho\widetilde A,\operatorname{clip}(\rho,1-\epsilon,1+\epsilon)\widetilde A\right)\right]
+ -\beta\mathbb E_{m_\pi}[\mathcal H(\pi)].
+\end{equation}
+The critic uses a clipped Huber loss on normalized targets and includes all valid timesteps, including those after an agent dies. Section~\ref{sec:revisions} explains the two masks.
+
+\section{Experimental Setup}
+\subsection{Environment and Training}
+\label{sec:budget}
+All runs use SMACv2 Terran 5v5, difficulty 7, with dense rewards and terminal victory rewards. One environment step counts one accepted joint team transition. Failed partial episodes use running time but are excluded from this counter. Episode return is the undiscounted reward sum; value targets use $\gamma=0.99$.
+
+Training uses seed 1. MAPPO uses five full-batch PPO epochs, actor and critic learning rates of $5\times10^{-4}$, GAE $\lambda=0.95$, clip range 0.2, entropy coefficient 0.01, and gradient clipping at norm 10. Table~\ref{tab:versions} gives the collection changes. \qfix{} collects eight new episodes per update, samples 128 episodes from a replay buffer of size 5,000, and takes one joint optimizer step with learning rate $10^{-3}$ and TD($\lambda$) $\lambda=0.6$. Environment steps provide a common data-budget axis because update counts represent different amounts of data and optimization.
+
+\qfix{} reaches 8,796,203 steps and MAPPO v3 reaches 1,613,489. Repeated MAPPO restarts and repairs, together with compute and running-time limits, caused this budget difference.
+
+\subsection{Evaluation and Uncertainty}
+Each saved checkpoint is evaluated for 500 complete episodes with seed 10001. \qfix{} uses greedy utilities and MAPPO uses the argmax of masked action probabilities. Recurrent state resets between episodes. All four evaluations finish without SC2 connection restarts. The randomized battles are evaluated separately for each model.
+
+Win rate is the fraction of episodes won. Wilson 95\% intervals describe this fraction, and percentile-bootstrap 95\% intervals describe mean return using 10,000 resamples. Both quantify evaluation-episode sampling for one trained checkpoint. Training statistics summarize up to the latest 100 completed episodes under the sampling policy.
+
+The published \qfix{} curves come from the vector figures in arXiv version 1 of the QFIX paper; their mean and bootstrap bands summarize five training seeds. The bibliography uses the later RLJ entry~\cite{baisero2026qfix}. Figure~\ref{fig:eval} distinguishes these bands from local episode-level intervals.
+
+\section{Results}
+\begin{table*}[t]
+\centering
+\caption{Frozen greedy evaluation, 500 episodes per checkpoint. Brackets give 95\% intervals: Wilson for win rate and bootstrap for return. MAPPO v1/v2 are saved endpoints after regression, not checkpoints from their peak training windows.}
+\label{tab:frozen}
+\begin{tabular}{lrrrrl}
+\toprule
+Model & Update & Environment steps & Wins & Win rate (\%) & Mean return \\
+\midrule
+\qfix{} & 21,830 & 8.80M & 367 & 73.4 [69.4, 77.1] & 16.82 [16.42, 17.22] \\
+MAPPO v1 & 3,410 & 1.24M & 0 & 0.0 [0.0, 0.8] & 0.31 [0.25, 0.37] \\
+MAPPO v2 & 5,600 & 2.17M & 6 & 1.2 [0.6, 2.6] & 4.35 [4.05, 4.66] \\
+MAPPO v3 & 500 & 1.61M & 203 & 40.6 [36.4, 45.0] & 14.31 [13.71, 14.90] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/frozen_evaluations_and_paper.pdf}
+\caption{Saved endpoints and the published \qfix{} reference. Points use 500 greedy episodes at their actual budgets. The paper band summarizes five training seeds; local whiskers summarize evaluation episodes for one seed. Local endpoints are plotted separately.}
+\Description{Two panels compare win rate and return against environment steps. The published Q+FIX-sum curve rises with training. Local Q+FIX-sum is at 73.4 percent at 8.80 million steps, and MAPPO v3 is at 40.6 percent at 1.61 million steps. The v1 and v2 endpoints are near zero win rate.}
+\label{fig:eval}
+\end{figure*}
+
+\subsection{Frozen Policies and Earlier Baselines}
+\qfix{} wins 367 battles and MAPPO v3 wins 203, a difference of 32.8 percentage points at 5.45 times the training steps (Table~\ref{tab:frozen}; Section~\ref{sec:budget}). The v1/v2 endpoints win 0 and 6 battles, which confirms weak final policies after the decline in their training records.
+
+Version 3 reaches 40.6\% at 1.61M steps, compared with basic feedforward MAPPO's earlier 20.5\% (41/200) at 2.98M steps. This is a useful improvement across local implementations. The older A/B evaluation used 200 episodes per arm and gave its untrained baseline 0/200 wins. An earlier \qfix{} checkpoint won 69/200 at 0.86M steps, also against 0/200 for its baseline. These comparisons survive as console output; their raw episode files were not retained.
+
+\subsection{Return and Win Rate}
+Outcome-specific returns explain why mean return changes differently from win rate. For the same set of evaluated episodes,
+\begin{equation}\label{eq:return-mixture}
+ \bar R=p_{\mathrm{win}}\bar R_{\mathrm{win}}+(1-p_{\mathrm{win}})\bar R_{\mathrm{loss}}.
+\end{equation}
+\qfix{} has mean return 18.94 in its 367 wins and 10.98 in its 133 losses. MAPPO v3 has 21.39 in its 203 wins and 9.47 in its 297 losses. Thus its lower win rate is partly offset by a higher conditional winning return, while losses still contribute substantial reward. The resulting overall return gap is only 2.51. Figure~\ref{fig:conditional} also shows overlapping win/loss return ranges. These are outcome-conditioned observations; damage and kill records would be needed to identify the combat behavior behind them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/conditional_returns.pdf}
+\caption{Evaluation return distributions split by outcome. Each curve is an empirical cumulative distribution within its group; $n$ is the number of episodes. Positive losing returns and varying winning returns both contribute to Equation~\ref{eq:return-mixture}.}
+\Description{Empirical cumulative distributions of return for Q+FIX-sum wins and losses and MAPPO v3 wins and losses. Losses have positive returns and their ranges overlap the winning ranges.}
+\label{fig:conditional}
+\end{figure}
+
+The training logs show the same disagreement: from v3 update 250 to 260, return rises from 8.85 to 11.52 while win rate falls from 27\% to 16\%. The 100-episode windows end at episodes 18,241 and 18,977, so they are disjoint. As a separate reference, the paper curve at 1.61M steps has about 50.3\% wins and return 14.27, versus local v3's 40.6\% and 14.31. This approximate cross-procedure comparison is secondary to the local outcome split.
+
+\section{Error Analysis: Three MAPPO Revisions}
+\label{sec:revisions}
+\begin{table*}[t]
+\centering
+\caption{Recurrent MAPPO revisions. All use a shared 64-unit GRU actor with local observation, previous action, and agent ID. Training peaks are maxima among saved log points; v3 also records a 50\% best window at update 449 in checkpoint metadata. Endpoint results use 500 greedy episodes.}
+\label{tab:versions}
+\small
+\begin{tabular}{llp{0.27\textwidth}p{0.20\textwidth}rr}
+\toprule
+Version & Critic mask & Value normalization & Data per update & Logged peak & Endpoint \\
+\midrule
+v1 & Filled $\land$ alive & Cumulative statistics & 8 complete episodes & 36\% & 0.0\% \\
+v2 & Filled $\land$ alive & Cumulative + PopArt; Adam rescale & 8 complete episodes & 54\% & 1.2\% \\
+v3 & Filled & EMA + PopArt; no Adam rescale & $\geq$3,200 transitions & 43\% & 40.6\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/mappo_revisions_training.pdf}
+\caption{Recorded training windows, with no extra smoothing. Adjacent plotted windows overlap in v1/v2 but are disjoint in v3, whose log points are about 8--9 times farther apart. The v2 gap is left unconnected. Curve smoothness should be read with these different recording intervals.}
+\Description{Rolling training win rate and return for three MAPPO revisions. Version 1 collapses near one million steps; version 2 reaches a 54 percent training window but falls near the end of its 2.17 million steps; version 3 ends at 43 percent at 1.61 million steps.}
+\label{fig:training}
+\end{figure*}
+
+\subsection{Version 1: Recurrent Policy and Value-Scale Failure}
+Recurrent v1 added memory and agent-specific value learning to the basic feedforward MAPPO implementation. It introduced previous actions, agent IDs, a GRU actor, a per-agent centralized critic, and running value normalization, while replacing the basic 256-step rollouts with complete episodes.
+
+Version 1 reached 36\% in recorded training windows before falling toward zero. Its saved normalizer had mean $-8.06\times10^{14}$ and variance $1.17\times10^{33}$, far outside the observed return scale. The endpoint actor loaded with matching parameter keys and shapes and won 0/500 evaluation episodes.
+
+The diagnostic mechanism is a feedback path through bootstrapped targets. A normalized critic output $z_\phi(x)$ is converted to $V_\phi(x)=\sigma z_\phi(x)+\mu$. Raw values enter GAE and its return targets, which then update $(\mu,\sigma)$. The new statistics change raw predictions in the next rollout:
+\begin{equation}
+ z_\phi\ \longrightarrow\ V_\phi\ \longrightarrow\ \hat R
+ \ \longrightarrow\ (\mu',\sigma')\ \longrightarrow\ V'_\phi.
+\end{equation}
+Without matching output compensation, the same normalized output can represent a different raw value after a statistics update. This provides a path that can carry value-scale errors into future targets and advantages. The extreme checkpoint statistics are consistent with this diagnosis, while the available evidence does not isolate a single cause of the collapse.
+
+\subsection{Version 2: PopArt Compensation and a Remaining Mask Error}
+Version 2 added PopArt-style output compensation. If the final normalized layer is $z=Wx+b$ and the raw value is $\sigma z+\mu$, changing the statistics to $(\mu',\sigma')$ can preserve that value by setting
+\begin{equation}\label{eq:popart}
+ W'=\frac{\sigma}{\sigma'}W,\qquad
+ b'=\frac{\sigma b+\mu-\mu'}{\sigma'}.
+\end{equation}
+Version 2 also rescaled Adam optimizer moments. Its endpoint normalizer had mean 5.53 and variance 40.15, which were much closer to the reward scale. Training nevertheless declined from a recorded peak of 54\% to 1\% at 2.17M steps, and the saved endpoint won 6/500 battles.
+
+The remaining mask error excluded dead agents from both critic loss and normalization. An agent that can no longer act still has a target based on future team rewards. Its death-state prediction therefore lacked direct target supervision, although shared network updates could change the prediction.
+
+The error matters at the alive-to-dead boundary. If agent $i$ is alive at $t$ and dead at $t+1$ while the team continues, its unsupervised death value enters $\delta_{i,t}$ in Equation~\ref{eq:td}. An error $e$ in that value changes this residual by $\gamma e$, directly affecting the last alive action that contributes to actor loss. GAE carries residual effects to earlier actions, with partial cancellation from subsequent residuals; the optional appendix gives an example. This is a concrete route by which omitted value supervision can affect policy learning.
+
+A small critic loss could hide this problem because it averaged only the alive entries that remained in the mask. Episode return also offered no direct check of death values: it was computed from environment rewards, independently of the critic loss. These observations explain why a mask audit was needed even when some logged metrics appeared reasonable.
+
+\subsection{Version 3: Separate Masks and More Data per Update}
+Version 3 defines a filled mask $f_t$ for real transitions and an alive flag $l_{i,t}$ for each agent:
+\begin{equation}
+ m^\pi_{i,t}=f_t l_{i,t},\qquad m^V_{i,t}=f_t.
+\end{equation}
+The actor and entropy use $m^\pi$, while the critic and ValueNorm use $m^V$. Death-state predictions now receive direct supervision from the team's remaining-return targets.
+
+The critic keeps the zero-features-plus-ID representation recommended in the MAPPO paper's death-masking study~\cite{yu2022mappo}. Since the local critic is feedforward, all death inputs for a fixed ID map to one scalar at fixed parameters and normalization statistics. This removes the remaining battle information and reduces the set of death inputs the critic must fit. The tradeoff is a shared death-value estimate for that ID instead of a value conditioned on teammates and remaining time. Under ideal squared-error fitting it would be a target average; the local clipped Huber loss and GAE targets make it a learned typical value.
+
+An integration test follows an agent from alive to dead and checks that death values receive gradients and contribute to normalization. Another test checks preservation of raw predictions under Equation~\ref{eq:popart}; two cases check the Adam-state switch. The four checks for these fixes passed.
+
+Version 3 collects at least 3,200 transitions and finishes the last episode before updating. With eight episodes, shorter battles could reduce the data used by each update; a transition threshold makes the batch amount less dependent on battle length.
+
+Value normalization changes to a debiased exponential moving average (EMA), with PopArt compensation retained and custom Adam-state rescaling disabled. Version 3 also saves the best training window separately. The endpoint evaluated here is update 500; checkpoint metadata records a 50\% best window at update 449, while the sampled log points reach 43\%.
+
+At 1.61M steps, v3 has passed the region near 1M where v1 collapsed and reaches 40.6\% greedy wins. It has yet to reach v2's 2.17M endpoint, which makes longer runs an important next check.
+
+\subsection{Runtime Failures and Recovery}
+When StarCraft II loses its connection, the runners discard the incomplete episode, rebuild the environment within a retry limit, and collect again. Checkpoints preserve models, optimizers, progress, and random-number-generator state; \qfix{} also preserves replay. Runtime recovery is tracked separately from changes in learning performance.
+
+\section{Planned Ablations}
+I would first compare shared alive masks with separate policy/value masks while fixing the network, seeds, transition budget, and logging interval. Follow-up experiments would vary batch collection, normalization, and Adam-state rescaling one at a time, using at least three training seeds and a common evaluation schedule. The current optimizer-switch tests check implementation behavior; a training A/B study remains to be run.
+
+\section{Reflection and Limitations}
+The mask bug changed how I read an algorithm description. I originally treated an agent that could no longer act as an entry that no longer needed training. The team-return target showed why that assumption was wrong. I now check which entries enter each loss and what their targets mean at a state boundary, which tells me more than tensor shapes alone.
+
+The numerical failure taught me to inspect raw predictions alongside normalized loss. A finite value can still be far outside the return scale, while gradient and output-preservation tests check the intended computation more directly. Much of the project went into recovery and diagnosis, which reduced the time available for matched experiments.
+
+The comparison uses one training seed, unequal budgets, and one scenario. \qfix{} lacks a complete local metrics history, and some early MAPPO logs and peak checkpoints were lost. The 500-episode intervals describe individual saved policies, whereas the paper curve aggregates training seeds under a different evaluation procedure. The algorithms also differ in replay and objectives, so this comparison cannot isolate IGM. Likewise, simultaneous v3 changes prevent attributing its result to one fix. Its EMA-plus-PopArt combination is a local implementation choice, and the state-conditioned fixer has a narrower input than the general history-based QFIX construction.
+
+The next runs should keep milestone checkpoints and complete metrics from the start, which would make earlier policies available for later analysis. I plan to continue with matched budgets, three to five seeds, and more scenarios.
+
+\section{Conclusion}
+\qfix{} and MAPPO v3 reach 73.4\% and 40.6\% greedy wins at their recorded budgets. The MAPPO revisions show why value-scale checks and supervision of death states matter even when a loss looks small. Outcome-specific evaluation adds a second lesson: positive losing returns and varying winning returns both affect the overall reward. Together, these results guide the controlled experiments and longer runs that I would carry out next.
+
+\renewcommand{\bibfont}{\normalfont\normalsize}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\ifdefined\withappendix
+\clearpage
+\appendix
+\input{appendix}
+\fi
+\end{document}
