@@ -1,0 +1,5 @@
+numpy>=1.24,<2
+torch>=2
+pytest>=8
+protobuf==3.20.3
+SMACv2 @ git+https://github.com/oxwhirl/smacv2.git@577ab5a2cff2391f8df582da5731ea9cd6adf3c6
