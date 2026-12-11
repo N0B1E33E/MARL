@@ -1,0 +1,25 @@
+{
+  "safe": true,
+  "path": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\poster\\Eric_Chen_CS5180_MARL_Poster_Typography_Consistency_Revision.pptx",
+  "member_count": 43,
+  "slide_count": 1,
+  "findings": [],
+  "external_relationship_count": 0,
+  "macro_or_active_content_count": 0,
+  "accessibility_metadata": {
+    "text_run_count": 290,
+    "text_runs_explicitly_english": 290,
+    "picture_count": 1,
+    "pictures_with_alt_text": 1,
+    "picture_alt_texts": [
+      "SMACv2 Terran 5v5 battle screenshot from the local implementation with a debugging overlay."
+    ],
+    "manual_powerpoint_accessibility_check_still_required": true
+  },
+  "core_properties": {
+    "title": "IGM Value Factorization vs. Policy Optimization in SMACv2: Reproducing Q+FIX-sum and Recurrent MAPPO",
+    "subject": "CS 5180 final project research poster",
+    "creator": "Eric Chen"
+  },
+  "claim_boundary": "Static ZIP/XML inspection only; manual PowerPoint accessibility review is still required."
+}
