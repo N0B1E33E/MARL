@@ -1,0 +1,72 @@
+{
+  "source_pdf": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\output\\pdf\\Eric_Chen_CS5180_MARL_Poster_A0_full_size.pdf",
+  "source_pages": 1,
+  "source_size_points": [
+    3367.56005859375,
+    2381.159912109375
+  ],
+  "source_size_mm": [
+    1188.0,
+    840.0
+  ],
+  "exact_tiles": {
+    "pages": 16,
+    "page_size_points": [
+      841.8897705078125,
+      595.2755737304688
+    ],
+    "page_size_mm": [
+      297.0,
+      210.0
+    ]
+  },
+  "overlap_tiles": {
+    "pages": 16,
+    "page_size_points": [
+      841.8897705078125,
+      595.2755737304688
+    ],
+    "page_size_mm": [
+      297.0,
+      210.0
+    ]
+  },
+  "overlap_geometry": {
+    "scale_percent": 96.42857142857143,
+    "assembled_width_mm": 1145.5714285714287,
+    "assembled_height_mm": 810.0,
+    "virtual_width_mm": 1158.0,
+    "virtual_height_mm": 810.0,
+    "side_margin_mm": 6.214285714285666,
+    "overlap_mm": 10.0
+  },
+  "guide": {
+    "pages": 1,
+    "page_size_points": [
+      841.8897705078125,
+      595.2755737304688
+    ],
+    "page_size_mm": [
+      297.0,
+      210.0
+    ]
+  },
+  "page_order": "row-major: R1C1 to R1C4, then R2, R3, R4",
+  "exact_montage": {
+    "render_dpi": 90,
+    "montage_path": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\tmp\\pdfs\\poster_a4_tiles\\A4_tiles_exact_montage.png",
+    "montage_pixels": [
+      4262,
+      3166
+    ]
+  },
+  "overlap_montage": {
+    "render_dpi": 90,
+    "montage_path": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\tmp\\pdfs\\poster_a4_tiles\\A4_tiles_overlap_montage.png",
+    "montage_pixels": [
+      4262,
+      3166
+    ]
+  },
+  "guide_preview": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\tmp\\pdfs\\poster_a4_tiles\\A4_assembly_guide_preview.png"
+}
