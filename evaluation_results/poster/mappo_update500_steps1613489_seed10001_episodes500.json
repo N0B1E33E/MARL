@@ -1,0 +1,4236 @@
+{
+  "algorithm": "mappo_new",
+  "checkpoint_path": "E:\\NEU\\2026\\Fall\\CS5180\\final_project\\MARL\\checkpoints\\mappo_new\\smacv2_terran_5v5_d7_dense_terminal_transitions3200_adamrescale0_seed1\\latest.pt",
+  "evaluation_seed": 10001,
+  "episodes_per_evaluated_arm": 500,
+  "checkpoint_only": true,
+  "checkpoint_progress": {
+    "completed_update": 500,
+    "environment_steps": 1613489,
+    "completed_episodes": 35886,
+    "protocol_restarts": 18,
+    "elapsed_seconds": 25828.24618519993,
+    "recent_returns": [
+      17.480314960629915,
+      3.025452140748032,
+      9.355230376476376,
+      7.858144685039365,
+      27.559055118110244,
+      5.952755905511809,
+      17.48031496062992,
+      4.094488188976379,
+      9.009596456692913,
+      8.99520177165354,
+      9.448818897637796,
+      10.645669291338583,
+      7.196127583661413,
+      20.0,
+      10.362204724409448,
+      20.598179133858263,
+      22.51968503937008,
+      11.118110236220474,
+      10.62346210629921,
+      9.133858267716537,
+      25.039370078740156,
+      13.700787401574804,
+      12.188976377952756,
+      20.0,
+      10.768001045767711,
+      10.834645669291339,
+      9.716904527559052,
+      11.456539124015745,
+      18.204724409448822,
+      22.519685039370085,
+      6.564622293307085,
+      13.984390378937002,
+      20.0,
+      25.039370078740156,
+      5.49826218011811,
+      12.73443651574803,
+      10.11023622047244,
+      10.960629921259844,
+      20.0,
+      20.66592335137795,
+      20.0,
+      22.519685039370078,
+      15.307086614173226,
+      21.382658710629915,
+      25.413524237204722,
+      20.0,
+      11.307086614173231,
+      14.96062992125984,
+      10.538901021161415,
+      25.039370078740156,
+      17.48031496062992,
+      8.281834399606296,
+      20.78923166830708,
+      9.2398499015748,
+      27.55905511811023,
+      18.338521161417315,
+      17.245309424212596,
+      12.56692913385827,
+      10.762972133366143,
+      20.0,
+      6.722356360728346,
+      25.039370078740156,
+      4.017193651574805,
+      17.480314960629922,
+      6.971856545275589,
+      5.354330708661418,
+      8.724409448818898,
+      13.841658464566928,
+      23.43342458169291,
+      7.648929625984248,
+      14.267716535433074,
+      27.559055118110237,
+      18.141732283464567,
+      20.000000000000007,
+      25.039370078740156,
+      14.897637795275593,
+      12.87847563976377,
+      5.80090428149606,
+      25.039370078740163,
+      26.72340981791337,
+      9.18097933070866,
+      12.18897637795276,
+      9.608129306102361,
+      3.8865803395669296,
+      22.519685039370078,
+      7.857406496062986,
+      25.039370078740156,
+      17.48031496062992,
+      10.89763779527559,
+      11.944212906003933,
+      21.45149483267716,
+      5.259596456692914,
+      20.0,
+      19.999999999999996,
+      13.196850393700789,
+      11.1496062992126,
+      7.861697219488189,
+      9.802734375,
+      22.51968503937008,
+      19.999999999999996
+    ],
+    "recent_wins": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "best_update": 449,
+    "best_training_return": 18.053858125703826,
+    "best_training_win_rate": 0.5
+  },
+  "metrics": {
+    "checkpoint": {
+      "episodes": 500,
+      "wins": 203,
+      "win_rate": 0.406,
+      "win_rate_ci_low": 0.3638304421340635,
+      "win_rate_ci_high": 0.4496029338727085,
+      "mean_return": 14.313274267962603,
+      "mean_return_ci_low": 13.712933599517102,
+      "mean_return_ci_high": 14.899182023945002,
+      "protocol_restarts": 0
+    }
+  },
+  "episode_records": [
+    {
+      "schedule_index": 0,
+      "arm": "checkpoint",
+      "arm_episode_index": 0,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 1,
+      "arm": "checkpoint",
+      "arm_episode_index": 1,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 2,
+      "arm": "checkpoint",
+      "arm_episode_index": 2,
+      "episode_return": 10.11023622047244,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 3,
+      "arm": "checkpoint",
+      "arm_episode_index": 3,
+      "episode_return": 8.913385826771655,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 4,
+      "arm": "checkpoint",
+      "arm_episode_index": 4,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 5,
+      "arm": "checkpoint",
+      "arm_episode_index": 5,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 6,
+      "arm": "checkpoint",
+      "arm_episode_index": 6,
+      "episode_return": 11.290969488188972,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 7,
+      "arm": "checkpoint",
+      "arm_episode_index": 7,
+      "episode_return": 22.566067913385815,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 8,
+      "arm": "checkpoint",
+      "arm_episode_index": 8,
+      "episode_return": 9.795275590551178,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 9,
+      "arm": "checkpoint",
+      "arm_episode_index": 9,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 10,
+      "arm": "checkpoint",
+      "arm_episode_index": 10,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 11,
+      "arm": "checkpoint",
+      "arm_episode_index": 11,
+      "episode_return": 7.484836368110236,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 12,
+      "arm": "checkpoint",
+      "arm_episode_index": 12,
+      "episode_return": 19.999999999999993,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 13,
+      "arm": "checkpoint",
+      "arm_episode_index": 13,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 14,
+      "arm": "checkpoint",
+      "arm_episode_index": 14,
+      "episode_return": 7.918953001968504,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 15,
+      "arm": "checkpoint",
+      "arm_episode_index": 15,
+      "episode_return": 6.456692913385822,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 16,
+      "arm": "checkpoint",
+      "arm_episode_index": 16,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 17,
+      "arm": "checkpoint",
+      "arm_episode_index": 17,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 18,
+      "arm": "checkpoint",
+      "arm_episode_index": 18,
+      "episode_return": 13.259842519685034,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 19,
+      "arm": "checkpoint",
+      "arm_episode_index": 19,
+      "episode_return": 7.955831692913385,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 20,
+      "arm": "checkpoint",
+      "arm_episode_index": 20,
+      "episode_return": 6.793014886811021,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 21,
+      "arm": "checkpoint",
+      "arm_episode_index": 21,
+      "episode_return": 18.267716535433067,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 22,
+      "arm": "checkpoint",
+      "arm_episode_index": 22,
+      "episode_return": 7.244094488188975,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 23,
+      "arm": "checkpoint",
+      "arm_episode_index": 23,
+      "episode_return": 1.1023622047244093,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 24,
+      "arm": "checkpoint",
+      "arm_episode_index": 24,
+      "episode_return": 18.07874015748031,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 25,
+      "arm": "checkpoint",
+      "arm_episode_index": 25,
+      "episode_return": 10.236220472440944,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 26,
+      "arm": "checkpoint",
+      "arm_episode_index": 26,
+      "episode_return": 16.22047244094487,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 27,
+      "arm": "checkpoint",
+      "arm_episode_index": 27,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 28,
+      "arm": "checkpoint",
+      "arm_episode_index": 28,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 29,
+      "arm": "checkpoint",
+      "arm_episode_index": 29,
+      "episode_return": 27.559055118110237,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 30,
+      "arm": "checkpoint",
+      "arm_episode_index": 30,
+      "episode_return": 18.078740157480315,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 31,
+      "arm": "checkpoint",
+      "arm_episode_index": 31,
+      "episode_return": 8.34779466043307,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 32,
+      "arm": "checkpoint",
+      "arm_episode_index": 32,
+      "episode_return": 10.708661417322833,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 33,
+      "arm": "checkpoint",
+      "arm_episode_index": 33,
+      "episode_return": 3.1337352362204736,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 34,
+      "arm": "checkpoint",
+      "arm_episode_index": 34,
+      "episode_return": 16.37795275590551,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 35,
+      "arm": "checkpoint",
+      "arm_episode_index": 35,
+      "episode_return": 8.094488188976376,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 36,
+      "arm": "checkpoint",
+      "arm_episode_index": 36,
+      "episode_return": 6.036125123031492,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 37,
+      "arm": "checkpoint",
+      "arm_episode_index": 37,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 38,
+      "arm": "checkpoint",
+      "arm_episode_index": 38,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 39,
+      "arm": "checkpoint",
+      "arm_episode_index": 39,
+      "episode_return": 9.448818897637793,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 40,
+      "arm": "checkpoint",
+      "arm_episode_index": 40,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 41,
+      "arm": "checkpoint",
+      "arm_episode_index": 41,
+      "episode_return": 9.539754552165352,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 42,
+      "arm": "checkpoint",
+      "arm_episode_index": 42,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 43,
+      "arm": "checkpoint",
+      "arm_episode_index": 43,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 44,
+      "arm": "checkpoint",
+      "arm_episode_index": 44,
+      "episode_return": 8.671798105314958,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 45,
+      "arm": "checkpoint",
+      "arm_episode_index": 45,
+      "episode_return": 4.428272637795274,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 46,
+      "arm": "checkpoint",
+      "arm_episode_index": 46,
+      "episode_return": 15.509965551181102,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 47,
+      "arm": "checkpoint",
+      "arm_episode_index": 47,
+      "episode_return": 10.998085322342511,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 48,
+      "arm": "checkpoint",
+      "arm_episode_index": 48,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 49,
+      "arm": "checkpoint",
+      "arm_episode_index": 49,
+      "episode_return": 19.999999999999993,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 50,
+      "arm": "checkpoint",
+      "arm_episode_index": 50,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 51,
+      "arm": "checkpoint",
+      "arm_episode_index": 51,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 52,
+      "arm": "checkpoint",
+      "arm_episode_index": 52,
+      "episode_return": 2.3622047244094486,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 53,
+      "arm": "checkpoint",
+      "arm_episode_index": 53,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 54,
+      "arm": "checkpoint",
+      "arm_episode_index": 54,
+      "episode_return": 9.795275590551183,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 55,
+      "arm": "checkpoint",
+      "arm_episode_index": 55,
+      "episode_return": 20.787401574803148,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 56,
+      "arm": "checkpoint",
+      "arm_episode_index": 56,
+      "episode_return": 22.519685039370074,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 57,
+      "arm": "checkpoint",
+      "arm_episode_index": 57,
+      "episode_return": 6.582431102362204,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 58,
+      "arm": "checkpoint",
+      "arm_episode_index": 58,
+      "episode_return": 6.803149606299212,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 59,
+      "arm": "checkpoint",
+      "arm_episode_index": 59,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 60,
+      "arm": "checkpoint",
+      "arm_episode_index": 60,
+      "episode_return": 10.708661417322828,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 61,
+      "arm": "checkpoint",
+      "arm_episode_index": 61,
+      "episode_return": 1.2793737696850391,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 62,
+      "arm": "checkpoint",
+      "arm_episode_index": 62,
+      "episode_return": 0.0,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 63,
+      "arm": "checkpoint",
+      "arm_episode_index": 63,
+      "episode_return": 7.456769808070864,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 64,
+      "arm": "checkpoint",
+      "arm_episode_index": 64,
+      "episode_return": 9.444558932086613,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 65,
+      "arm": "checkpoint",
+      "arm_episode_index": 65,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 66,
+      "arm": "checkpoint",
+      "arm_episode_index": 66,
+      "episode_return": 8.692913385826774,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 67,
+      "arm": "checkpoint",
+      "arm_episode_index": 67,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 68,
+      "arm": "checkpoint",
+      "arm_episode_index": 68,
+      "episode_return": 10.047244094488189,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 69,
+      "arm": "checkpoint",
+      "arm_episode_index": 69,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 70,
+      "arm": "checkpoint",
+      "arm_episode_index": 70,
+      "episode_return": 16.22047244094488,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 71,
+      "arm": "checkpoint",
+      "arm_episode_index": 71,
+      "episode_return": 1.417322834645669,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 72,
+      "arm": "checkpoint",
+      "arm_episode_index": 72,
+      "episode_return": 13.180733267716528,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 73,
+      "arm": "checkpoint",
+      "arm_episode_index": 73,
+      "episode_return": 12.25196850393701,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 74,
+      "arm": "checkpoint",
+      "arm_episode_index": 74,
+      "episode_return": 7.086614173228345,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 75,
+      "arm": "checkpoint",
+      "arm_episode_index": 75,
+      "episode_return": 10.110236220472439,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 76,
+      "arm": "checkpoint",
+      "arm_episode_index": 76,
+      "episode_return": 8.072634719488189,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 77,
+      "arm": "checkpoint",
+      "arm_episode_index": 77,
+      "episode_return": 0.6715520423228345,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 78,
+      "arm": "checkpoint",
+      "arm_episode_index": 78,
+      "episode_return": 18.74015748031496,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 79,
+      "arm": "checkpoint",
+      "arm_episode_index": 79,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 80,
+      "arm": "checkpoint",
+      "arm_episode_index": 80,
+      "episode_return": 10.866141732283467,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 81,
+      "arm": "checkpoint",
+      "arm_episode_index": 81,
+      "episode_return": 8.789231668307083,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 82,
+      "arm": "checkpoint",
+      "arm_episode_index": 82,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 83,
+      "arm": "checkpoint",
+      "arm_episode_index": 83,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 84,
+      "arm": "checkpoint",
+      "arm_episode_index": 84,
+      "episode_return": 12.566929133858272,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 85,
+      "arm": "checkpoint",
+      "arm_episode_index": 85,
+      "episode_return": 10.23622047244094,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 86,
+      "arm": "checkpoint",
+      "arm_episode_index": 86,
+      "episode_return": 14.708661417322835,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 87,
+      "arm": "checkpoint",
+      "arm_episode_index": 87,
+      "episode_return": 8.528989296259839,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 88,
+      "arm": "checkpoint",
+      "arm_episode_index": 88,
+      "episode_return": 17.480314960629922,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 89,
+      "arm": "checkpoint",
+      "arm_episode_index": 89,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 90,
+      "arm": "checkpoint",
+      "arm_episode_index": 90,
+      "episode_return": 11.892839566929133,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 91,
+      "arm": "checkpoint",
+      "arm_episode_index": 91,
+      "episode_return": 2.2691929133858273,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 92,
+      "arm": "checkpoint",
+      "arm_episode_index": 92,
+      "episode_return": 18.692544291338578,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 93,
+      "arm": "checkpoint",
+      "arm_episode_index": 93,
+      "episode_return": 10.110236220472444,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 94,
+      "arm": "checkpoint",
+      "arm_episode_index": 94,
+      "episode_return": 4.409448818897637,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 95,
+      "arm": "checkpoint",
+      "arm_episode_index": 95,
+      "episode_return": 2.4971164493110236,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 96,
+      "arm": "checkpoint",
+      "arm_episode_index": 96,
+      "episode_return": 15.716535433070861,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 97,
+      "arm": "checkpoint",
+      "arm_episode_index": 97,
+      "episode_return": 12.724409448818891,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 98,
+      "arm": "checkpoint",
+      "arm_episode_index": 98,
+      "episode_return": 14.22865403543307,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 99,
+      "arm": "checkpoint",
+      "arm_episode_index": 99,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 100,
+      "arm": "checkpoint",
+      "arm_episode_index": 100,
+      "episode_return": 11.779527559055122,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 101,
+      "arm": "checkpoint",
+      "arm_episode_index": 101,
+      "episode_return": 6.274790846456691,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 102,
+      "arm": "checkpoint",
+      "arm_episode_index": 102,
+      "episode_return": 6.330708661417324,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 103,
+      "arm": "checkpoint",
+      "arm_episode_index": 103,
+      "episode_return": 22.519685039370085,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 104,
+      "arm": "checkpoint",
+      "arm_episode_index": 104,
+      "episode_return": 7.858882874015748,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 105,
+      "arm": "checkpoint",
+      "arm_episode_index": 105,
+      "episode_return": 7.559055118110236,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 106,
+      "arm": "checkpoint",
+      "arm_episode_index": 106,
+      "episode_return": 13.097364050196845,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 107,
+      "arm": "checkpoint",
+      "arm_episode_index": 107,
+      "episode_return": 4.988834891732284,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 108,
+      "arm": "checkpoint",
+      "arm_episode_index": 108,
+      "episode_return": 8.157726377952754,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 109,
+      "arm": "checkpoint",
+      "arm_episode_index": 109,
+      "episode_return": 22.519685039370074,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 110,
+      "arm": "checkpoint",
+      "arm_episode_index": 110,
+      "episode_return": 20.000000000000007,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 111,
+      "arm": "checkpoint",
+      "arm_episode_index": 111,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 112,
+      "arm": "checkpoint",
+      "arm_episode_index": 112,
+      "episode_return": 25.03937007874016,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 113,
+      "arm": "checkpoint",
+      "arm_episode_index": 113,
+      "episode_return": 4.163355068897638,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 114,
+      "arm": "checkpoint",
+      "arm_episode_index": 114,
+      "episode_return": 8.143716166338578,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 115,
+      "arm": "checkpoint",
+      "arm_episode_index": 115,
+      "episode_return": 8.03174212598425,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 116,
+      "arm": "checkpoint",
+      "arm_episode_index": 116,
+      "episode_return": 5.677826648622048,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 117,
+      "arm": "checkpoint",
+      "arm_episode_index": 117,
+      "episode_return": 8.755674827755904,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 118,
+      "arm": "checkpoint",
+      "arm_episode_index": 118,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 119,
+      "arm": "checkpoint",
+      "arm_episode_index": 119,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 120,
+      "arm": "checkpoint",
+      "arm_episode_index": 120,
+      "episode_return": 11.769392839566923,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 121,
+      "arm": "checkpoint",
+      "arm_episode_index": 121,
+      "episode_return": 19.937007874015745,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 122,
+      "arm": "checkpoint",
+      "arm_episode_index": 122,
+      "episode_return": 7.559055118110233,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 123,
+      "arm": "checkpoint",
+      "arm_episode_index": 123,
+      "episode_return": 18.550935039370067,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 124,
+      "arm": "checkpoint",
+      "arm_episode_index": 124,
+      "episode_return": 27.559055118110237,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 125,
+      "arm": "checkpoint",
+      "arm_episode_index": 125,
+      "episode_return": 11.551011934055115,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 126,
+      "arm": "checkpoint",
+      "arm_episode_index": 126,
+      "episode_return": 11.433070866141732,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 127,
+      "arm": "checkpoint",
+      "arm_episode_index": 127,
+      "episode_return": 13.165354330708665,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 128,
+      "arm": "checkpoint",
+      "arm_episode_index": 128,
+      "episode_return": 13.102362204724413,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 129,
+      "arm": "checkpoint",
+      "arm_episode_index": 129,
+      "episode_return": 7.728500246062988,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 130,
+      "arm": "checkpoint",
+      "arm_episode_index": 130,
+      "episode_return": 2.6862927534448824,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 131,
+      "arm": "checkpoint",
+      "arm_episode_index": 131,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 132,
+      "arm": "checkpoint",
+      "arm_episode_index": 132,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 133,
+      "arm": "checkpoint",
+      "arm_episode_index": 133,
+      "episode_return": 1.574803149606299,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 134,
+      "arm": "checkpoint",
+      "arm_episode_index": 134,
+      "episode_return": 22.519685039370074,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 135,
+      "arm": "checkpoint",
+      "arm_episode_index": 135,
+      "episode_return": 22.519685039370074,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 136,
+      "arm": "checkpoint",
+      "arm_episode_index": 136,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 137,
+      "arm": "checkpoint",
+      "arm_episode_index": 137,
+      "episode_return": 12.629921259842522,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 138,
+      "arm": "checkpoint",
+      "arm_episode_index": 138,
+      "episode_return": 12.913385826771648,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 139,
+      "arm": "checkpoint",
+      "arm_episode_index": 139,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 140,
+      "arm": "checkpoint",
+      "arm_episode_index": 140,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 141,
+      "arm": "checkpoint",
+      "arm_episode_index": 141,
+      "episode_return": 12.503937007874015,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 142,
+      "arm": "checkpoint",
+      "arm_episode_index": 142,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 143,
+      "arm": "checkpoint",
+      "arm_episode_index": 143,
+      "episode_return": 11.805533341535424,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 144,
+      "arm": "checkpoint",
+      "arm_episode_index": 144,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 145,
+      "arm": "checkpoint",
+      "arm_episode_index": 145,
+      "episode_return": 2.8932394192913398,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 146,
+      "arm": "checkpoint",
+      "arm_episode_index": 146,
+      "episode_return": 7.041707677165354,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 147,
+      "arm": "checkpoint",
+      "arm_episode_index": 147,
+      "episode_return": 8.629921259842519,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 148,
+      "arm": "checkpoint",
+      "arm_episode_index": 148,
+      "episode_return": 7.926942359744093,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 149,
+      "arm": "checkpoint",
+      "arm_episode_index": 149,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 150,
+      "arm": "checkpoint",
+      "arm_episode_index": 150,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 151,
+      "arm": "checkpoint",
+      "arm_episode_index": 151,
+      "episode_return": 9.448818897637796,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 152,
+      "arm": "checkpoint",
+      "arm_episode_index": 152,
+      "episode_return": 10.299212598425195,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 153,
+      "arm": "checkpoint",
+      "arm_episode_index": 153,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 154,
+      "arm": "checkpoint",
+      "arm_episode_index": 154,
+      "episode_return": 4.8337844488188955,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 155,
+      "arm": "checkpoint",
+      "arm_episode_index": 155,
+      "episode_return": 9.448818897637793,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 156,
+      "arm": "checkpoint",
+      "arm_episode_index": 156,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 157,
+      "arm": "checkpoint",
+      "arm_episode_index": 157,
+      "episode_return": 8.15748031496063,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 158,
+      "arm": "checkpoint",
+      "arm_episode_index": 158,
+      "episode_return": 6.708661417322834,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 159,
+      "arm": "checkpoint",
+      "arm_episode_index": 159,
+      "episode_return": 3.590551181102362,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 160,
+      "arm": "checkpoint",
+      "arm_episode_index": 160,
+      "episode_return": 21.31111589566929,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 161,
+      "arm": "checkpoint",
+      "arm_episode_index": 161,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 162,
+      "arm": "checkpoint",
+      "arm_episode_index": 162,
+      "episode_return": 10.078740157480311,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 163,
+      "arm": "checkpoint",
+      "arm_episode_index": 163,
+      "episode_return": 18.267716535433067,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 164,
+      "arm": "checkpoint",
+      "arm_episode_index": 164,
+      "episode_return": 13.888425812007872,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 165,
+      "arm": "checkpoint",
+      "arm_episode_index": 165,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 166,
+      "arm": "checkpoint",
+      "arm_episode_index": 166,
+      "episode_return": 13.826771653543314,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 167,
+      "arm": "checkpoint",
+      "arm_episode_index": 167,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 168,
+      "arm": "checkpoint",
+      "arm_episode_index": 168,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 169,
+      "arm": "checkpoint",
+      "arm_episode_index": 169,
+      "episode_return": 22.519685039370085,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 170,
+      "arm": "checkpoint",
+      "arm_episode_index": 170,
+      "episode_return": 17.480314960629922,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 171,
+      "arm": "checkpoint",
+      "arm_episode_index": 171,
+      "episode_return": 10.708661417322832,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 172,
+      "arm": "checkpoint",
+      "arm_episode_index": 172,
+      "episode_return": 20.000000000000004,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 173,
+      "arm": "checkpoint",
+      "arm_episode_index": 173,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 174,
+      "arm": "checkpoint",
+      "arm_episode_index": 174,
+      "episode_return": 15.81102362204724,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 175,
+      "arm": "checkpoint",
+      "arm_episode_index": 175,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 176,
+      "arm": "checkpoint",
+      "arm_episode_index": 176,
+      "episode_return": 9.448818897637796,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 177,
+      "arm": "checkpoint",
+      "arm_episode_index": 177,
+      "episode_return": 7.714705339566928,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 178,
+      "arm": "checkpoint",
+      "arm_episode_index": 178,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 179,
+      "arm": "checkpoint",
+      "arm_episode_index": 179,
+      "episode_return": 20.787401574803148,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 180,
+      "arm": "checkpoint",
+      "arm_episode_index": 180,
+      "episode_return": 11.30708661417323,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 181,
+      "arm": "checkpoint",
+      "arm_episode_index": 181,
+      "episode_return": 4.8640809547244075,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 182,
+      "arm": "checkpoint",
+      "arm_episode_index": 182,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 183,
+      "arm": "checkpoint",
+      "arm_episode_index": 183,
+      "episode_return": 4.749323326771654,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 184,
+      "arm": "checkpoint",
+      "arm_episode_index": 184,
+      "episode_return": 6.07335752952756,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 185,
+      "arm": "checkpoint",
+      "arm_episode_index": 185,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 186,
+      "arm": "checkpoint",
+      "arm_episode_index": 186,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 187,
+      "arm": "checkpoint",
+      "arm_episode_index": 187,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 188,
+      "arm": "checkpoint",
+      "arm_episode_index": 188,
+      "episode_return": 14.96062992125984,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 189,
+      "arm": "checkpoint",
+      "arm_episode_index": 189,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 190,
+      "arm": "checkpoint",
+      "arm_episode_index": 190,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 191,
+      "arm": "checkpoint",
+      "arm_episode_index": 191,
+      "episode_return": 8.598425196850393,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 192,
+      "arm": "checkpoint",
+      "arm_episode_index": 192,
+      "episode_return": 12.440944881889761,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 193,
+      "arm": "checkpoint",
+      "arm_episode_index": 193,
+      "episode_return": 8.07083538385827,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 194,
+      "arm": "checkpoint",
+      "arm_episode_index": 194,
+      "episode_return": 10.645669291338583,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 195,
+      "arm": "checkpoint",
+      "arm_episode_index": 195,
+      "episode_return": 11.653543307086613,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 196,
+      "arm": "checkpoint",
+      "arm_episode_index": 196,
+      "episode_return": 18.267716535433067,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 197,
+      "arm": "checkpoint",
+      "arm_episode_index": 197,
+      "episode_return": 4.393577755905512,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 198,
+      "arm": "checkpoint",
+      "arm_episode_index": 198,
+      "episode_return": 25.03937007874016,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 199,
+      "arm": "checkpoint",
+      "arm_episode_index": 199,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 200,
+      "arm": "checkpoint",
+      "arm_episode_index": 200,
+      "episode_return": 12.818897637795278,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 201,
+      "arm": "checkpoint",
+      "arm_episode_index": 201,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 202,
+      "arm": "checkpoint",
+      "arm_episode_index": 202,
+      "episode_return": 17.480314960629922,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 203,
+      "arm": "checkpoint",
+      "arm_episode_index": 203,
+      "episode_return": 11.244094488188978,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 204,
+      "arm": "checkpoint",
+      "arm_episode_index": 204,
+      "episode_return": 25.039370078740152,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 205,
+      "arm": "checkpoint",
+      "arm_episode_index": 205,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 206,
+      "arm": "checkpoint",
+      "arm_episode_index": 206,
+      "episode_return": 13.30505659448818,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 207,
+      "arm": "checkpoint",
+      "arm_episode_index": 207,
+      "episode_return": 12.566929133858272,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 208,
+      "arm": "checkpoint",
+      "arm_episode_index": 208,
+      "episode_return": 20.000000000000004,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 209,
+      "arm": "checkpoint",
+      "arm_episode_index": 209,
+      "episode_return": 4.186654158464567,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 210,
+      "arm": "checkpoint",
+      "arm_episode_index": 210,
+      "episode_return": 9.080754798228345,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 211,
+      "arm": "checkpoint",
+      "arm_episode_index": 211,
+      "episode_return": 8.29324557086614,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 212,
+      "arm": "checkpoint",
+      "arm_episode_index": 212,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 213,
+      "arm": "checkpoint",
+      "arm_episode_index": 213,
+      "episode_return": 17.480314960629915,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 214,
+      "arm": "checkpoint",
+      "arm_episode_index": 214,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 215,
+      "arm": "checkpoint",
+      "arm_episode_index": 215,
+      "episode_return": 10.866141732283465,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 216,
+      "arm": "checkpoint",
+      "arm_episode_index": 216,
+      "episode_return": 7.8740157480314945,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 217,
+      "arm": "checkpoint",
+      "arm_episode_index": 217,
+      "episode_return": 23.307086614173222,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 218,
+      "arm": "checkpoint",
+      "arm_episode_index": 218,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 219,
+      "arm": "checkpoint",
+      "arm_episode_index": 219,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 220,
+      "arm": "checkpoint",
+      "arm_episode_index": 220,
+      "episode_return": 11.24409448818898,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 221,
+      "arm": "checkpoint",
+      "arm_episode_index": 221,
+      "episode_return": 9.700787401574804,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 222,
+      "arm": "checkpoint",
+      "arm_episode_index": 222,
+      "episode_return": 22.519685039370085,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 223,
+      "arm": "checkpoint",
+      "arm_episode_index": 223,
+      "episode_return": 13.228346456692906,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 224,
+      "arm": "checkpoint",
+      "arm_episode_index": 224,
+      "episode_return": 9.60629921259842,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 225,
+      "arm": "checkpoint",
+      "arm_episode_index": 225,
+      "episode_return": 7.433070866141731,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 226,
+      "arm": "checkpoint",
+      "arm_episode_index": 226,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 227,
+      "arm": "checkpoint",
+      "arm_episode_index": 227,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 228,
+      "arm": "checkpoint",
+      "arm_episode_index": 228,
+      "episode_return": 10.0970718503937,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 229,
+      "arm": "checkpoint",
+      "arm_episode_index": 229,
+      "episode_return": 10.929133858267718,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 230,
+      "arm": "checkpoint",
+      "arm_episode_index": 230,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 231,
+      "arm": "checkpoint",
+      "arm_episode_index": 231,
+      "episode_return": 7.662093996062992,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 232,
+      "arm": "checkpoint",
+      "arm_episode_index": 232,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 233,
+      "arm": "checkpoint",
+      "arm_episode_index": 233,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 234,
+      "arm": "checkpoint",
+      "arm_episode_index": 234,
+      "episode_return": 7.93700787401575,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 235,
+      "arm": "checkpoint",
+      "arm_episode_index": 235,
+      "episode_return": 13.826771653543311,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 236,
+      "arm": "checkpoint",
+      "arm_episode_index": 236,
+      "episode_return": 22.519685039370074,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 237,
+      "arm": "checkpoint",
+      "arm_episode_index": 237,
+      "episode_return": 17.480314960629922,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 238,
+      "arm": "checkpoint",
+      "arm_episode_index": 238,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 239,
+      "arm": "checkpoint",
+      "arm_episode_index": 239,
+      "episode_return": 18.812807578740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 240,
+      "arm": "checkpoint",
+      "arm_episode_index": 240,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 241,
+      "arm": "checkpoint",
+      "arm_episode_index": 241,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 242,
+      "arm": "checkpoint",
+      "arm_episode_index": 242,
+      "episode_return": 13.700787401574805,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 243,
+      "arm": "checkpoint",
+      "arm_episode_index": 243,
+      "episode_return": 2.8346456692913393,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 244,
+      "arm": "checkpoint",
+      "arm_episode_index": 244,
+      "episode_return": 8.314714566929126,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 245,
+      "arm": "checkpoint",
+      "arm_episode_index": 245,
+      "episode_return": 6.412386195866141,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 246,
+      "arm": "checkpoint",
+      "arm_episode_index": 246,
+      "episode_return": 13.85826771653544,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 247,
+      "arm": "checkpoint",
+      "arm_episode_index": 247,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 248,
+      "arm": "checkpoint",
+      "arm_episode_index": 248,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 249,
+      "arm": "checkpoint",
+      "arm_episode_index": 249,
+      "episode_return": 21.5802934301181,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 250,
+      "arm": "checkpoint",
+      "arm_episode_index": 250,
+      "episode_return": 11.307086614173228,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 251,
+      "arm": "checkpoint",
+      "arm_episode_index": 251,
+      "episode_return": 7.401574803149605,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 252,
+      "arm": "checkpoint",
+      "arm_episode_index": 252,
+      "episode_return": 4.094488188976378,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 253,
+      "arm": "checkpoint",
+      "arm_episode_index": 253,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 254,
+      "arm": "checkpoint",
+      "arm_episode_index": 254,
+      "episode_return": 9.8267716535433,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 255,
+      "arm": "checkpoint",
+      "arm_episode_index": 255,
+      "episode_return": 8.434962475393696,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 256,
+      "arm": "checkpoint",
+      "arm_episode_index": 256,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 257,
+      "arm": "checkpoint",
+      "arm_episode_index": 257,
+      "episode_return": 8.170921505905513,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 258,
+      "arm": "checkpoint",
+      "arm_episode_index": 258,
+      "episode_return": 13.228346456692918,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 259,
+      "arm": "checkpoint",
+      "arm_episode_index": 259,
+      "episode_return": 12.440944881889754,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 260,
+      "arm": "checkpoint",
+      "arm_episode_index": 260,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 261,
+      "arm": "checkpoint",
+      "arm_episode_index": 261,
+      "episode_return": 7.118110236220471,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 262,
+      "arm": "checkpoint",
+      "arm_episode_index": 262,
+      "episode_return": 15.967765748031493,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 263,
+      "arm": "checkpoint",
+      "arm_episode_index": 263,
+      "episode_return": 21.444174458661408,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 264,
+      "arm": "checkpoint",
+      "arm_episode_index": 264,
+      "episode_return": 12.566929133858267,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 265,
+      "arm": "checkpoint",
+      "arm_episode_index": 265,
+      "episode_return": 14.614173228346447,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 266,
+      "arm": "checkpoint",
+      "arm_episode_index": 266,
+      "episode_return": 11.93700787401575,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 267,
+      "arm": "checkpoint",
+      "arm_episode_index": 267,
+      "episode_return": 8.04810531496063,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 268,
+      "arm": "checkpoint",
+      "arm_episode_index": 268,
+      "episode_return": 12.440944881889767,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 269,
+      "arm": "checkpoint",
+      "arm_episode_index": 269,
+      "episode_return": 13.247739296259835,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 270,
+      "arm": "checkpoint",
+      "arm_episode_index": 270,
+      "episode_return": 8.859928641732282,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 271,
+      "arm": "checkpoint",
+      "arm_episode_index": 271,
+      "episode_return": 7.118110236220472,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 272,
+      "arm": "checkpoint",
+      "arm_episode_index": 272,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 273,
+      "arm": "checkpoint",
+      "arm_episode_index": 273,
+      "episode_return": 4.371370570866141,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 274,
+      "arm": "checkpoint",
+      "arm_episode_index": 274,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 275,
+      "arm": "checkpoint",
+      "arm_episode_index": 275,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 276,
+      "arm": "checkpoint",
+      "arm_episode_index": 276,
+      "episode_return": 21.417322834645667,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 277,
+      "arm": "checkpoint",
+      "arm_episode_index": 277,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 278,
+      "arm": "checkpoint",
+      "arm_episode_index": 278,
+      "episode_return": 16.28346456692914,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 279,
+      "arm": "checkpoint",
+      "arm_episode_index": 279,
+      "episode_return": 8.503937007874013,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 280,
+      "arm": "checkpoint",
+      "arm_episode_index": 280,
+      "episode_return": 13.700787401574807,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 281,
+      "arm": "checkpoint",
+      "arm_episode_index": 281,
+      "episode_return": 11.777559055118104,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 282,
+      "arm": "checkpoint",
+      "arm_episode_index": 282,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 283,
+      "arm": "checkpoint",
+      "arm_episode_index": 283,
+      "episode_return": 10.551181102362206,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 284,
+      "arm": "checkpoint",
+      "arm_episode_index": 284,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 285,
+      "arm": "checkpoint",
+      "arm_episode_index": 285,
+      "episode_return": 17.480314960629922,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 286,
+      "arm": "checkpoint",
+      "arm_episode_index": 286,
+      "episode_return": 16.45607775590551,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 287,
+      "arm": "checkpoint",
+      "arm_episode_index": 287,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 288,
+      "arm": "checkpoint",
+      "arm_episode_index": 288,
+      "episode_return": 10.645669291338583,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 289,
+      "arm": "checkpoint",
+      "arm_episode_index": 289,
+      "episode_return": 14.833661417322823,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 290,
+      "arm": "checkpoint",
+      "arm_episode_index": 290,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 291,
+      "arm": "checkpoint",
+      "arm_episode_index": 291,
+      "episode_return": 18.267716535433063,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 292,
+      "arm": "checkpoint",
+      "arm_episode_index": 292,
+      "episode_return": 6.36955585629921,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 293,
+      "arm": "checkpoint",
+      "arm_episode_index": 293,
+      "episode_return": 13.417076771653534,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 294,
+      "arm": "checkpoint",
+      "arm_episode_index": 294,
+      "episode_return": 11.659041277066919,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 295,
+      "arm": "checkpoint",
+      "arm_episode_index": 295,
+      "episode_return": 13.354330708661422,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 296,
+      "arm": "checkpoint",
+      "arm_episode_index": 296,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 297,
+      "arm": "checkpoint",
+      "arm_episode_index": 297,
+      "episode_return": 11.433070866141733,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 298,
+      "arm": "checkpoint",
+      "arm_episode_index": 298,
+      "episode_return": 11.147422490157476,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 299,
+      "arm": "checkpoint",
+      "arm_episode_index": 299,
+      "episode_return": 8.787155511811019,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 300,
+      "arm": "checkpoint",
+      "arm_episode_index": 300,
+      "episode_return": 8.377952755905511,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 301,
+      "arm": "checkpoint",
+      "arm_episode_index": 301,
+      "episode_return": 9.095395546259843,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 302,
+      "arm": "checkpoint",
+      "arm_episode_index": 302,
+      "episode_return": 14.488188976377945,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 303,
+      "arm": "checkpoint",
+      "arm_episode_index": 303,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 304,
+      "arm": "checkpoint",
+      "arm_episode_index": 304,
+      "episode_return": 2.581938976377952,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 305,
+      "arm": "checkpoint",
+      "arm_episode_index": 305,
+      "episode_return": 6.786186638779527,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 306,
+      "arm": "checkpoint",
+      "arm_episode_index": 306,
+      "episode_return": 14.28309547244093,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 307,
+      "arm": "checkpoint",
+      "arm_episode_index": 307,
+      "episode_return": 22.519685039370074,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 308,
+      "arm": "checkpoint",
+      "arm_episode_index": 308,
+      "episode_return": 27.52608267716535,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 309,
+      "arm": "checkpoint",
+      "arm_episode_index": 309,
+      "episode_return": 14.472917691929133,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 310,
+      "arm": "checkpoint",
+      "arm_episode_index": 310,
+      "episode_return": 4.495632381889763,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 311,
+      "arm": "checkpoint",
+      "arm_episode_index": 311,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 312,
+      "arm": "checkpoint",
+      "arm_episode_index": 312,
+      "episode_return": 7.4023129921259825,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 313,
+      "arm": "checkpoint",
+      "arm_episode_index": 313,
+      "episode_return": 7.2269931102362195,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 314,
+      "arm": "checkpoint",
+      "arm_episode_index": 314,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 315,
+      "arm": "checkpoint",
+      "arm_episode_index": 315,
+      "episode_return": 13.606299212598426,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 316,
+      "arm": "checkpoint",
+      "arm_episode_index": 316,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 317,
+      "arm": "checkpoint",
+      "arm_episode_index": 317,
+      "episode_return": 13.30073511318897,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 318,
+      "arm": "checkpoint",
+      "arm_episode_index": 318,
+      "episode_return": 13.543307086614162,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 319,
+      "arm": "checkpoint",
+      "arm_episode_index": 319,
+      "episode_return": 3.9448434424212597,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 320,
+      "arm": "checkpoint",
+      "arm_episode_index": 320,
+      "episode_return": 17.480314960629922,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 321,
+      "arm": "checkpoint",
+      "arm_episode_index": 321,
+      "episode_return": 9.89254736712598,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 322,
+      "arm": "checkpoint",
+      "arm_episode_index": 322,
+      "episode_return": 29.30108882874014,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 323,
+      "arm": "checkpoint",
+      "arm_episode_index": 323,
+      "episode_return": 9.700787401574804,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 324,
+      "arm": "checkpoint",
+      "arm_episode_index": 324,
+      "episode_return": 8.81889763779527,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 325,
+      "arm": "checkpoint",
+      "arm_episode_index": 325,
+      "episode_return": 9.606299212598422,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 326,
+      "arm": "checkpoint",
+      "arm_episode_index": 326,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 327,
+      "arm": "checkpoint",
+      "arm_episode_index": 327,
+      "episode_return": 9.889763779527561,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 328,
+      "arm": "checkpoint",
+      "arm_episode_index": 328,
+      "episode_return": 17.480314960629915,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 329,
+      "arm": "checkpoint",
+      "arm_episode_index": 329,
+      "episode_return": 5.291338582677164,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 330,
+      "arm": "checkpoint",
+      "arm_episode_index": 330,
+      "episode_return": 12.855991633858258,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 331,
+      "arm": "checkpoint",
+      "arm_episode_index": 331,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 332,
+      "arm": "checkpoint",
+      "arm_episode_index": 332,
+      "episode_return": 17.480314960629915,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 333,
+      "arm": "checkpoint",
+      "arm_episode_index": 333,
+      "episode_return": 23.466397022637786,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 334,
+      "arm": "checkpoint",
+      "arm_episode_index": 334,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 335,
+      "arm": "checkpoint",
+      "arm_episode_index": 335,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 336,
+      "arm": "checkpoint",
+      "arm_episode_index": 336,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 337,
+      "arm": "checkpoint",
+      "arm_episode_index": 337,
+      "episode_return": 19.999999999999996,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 338,
+      "arm": "checkpoint",
+      "arm_episode_index": 338,
+      "episode_return": 6.3932086614173205,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 339,
+      "arm": "checkpoint",
+      "arm_episode_index": 339,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 340,
+      "arm": "checkpoint",
+      "arm_episode_index": 340,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 341,
+      "arm": "checkpoint",
+      "arm_episode_index": 341,
+      "episode_return": 3.984375,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 342,
+      "arm": "checkpoint",
+      "arm_episode_index": 342,
+      "episode_return": 6.130128875492125,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 343,
+      "arm": "checkpoint",
+      "arm_episode_index": 343,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 344,
+      "arm": "checkpoint",
+      "arm_episode_index": 344,
+      "episode_return": 13.228346456692918,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 345,
+      "arm": "checkpoint",
+      "arm_episode_index": 345,
+      "episode_return": 10.708661417322833,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 346,
+      "arm": "checkpoint",
+      "arm_episode_index": 346,
+      "episode_return": 8.724409448818898,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 347,
+      "arm": "checkpoint",
+      "arm_episode_index": 347,
+      "episode_return": 8.50213767224409,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 348,
+      "arm": "checkpoint",
+      "arm_episode_index": 348,
+      "episode_return": 1.83861343503937,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 349,
+      "arm": "checkpoint",
+      "arm_episode_index": 349,
+      "episode_return": 16.88188976377953,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 350,
+      "arm": "checkpoint",
+      "arm_episode_index": 350,
+      "episode_return": 9.894408218503933,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 351,
+      "arm": "checkpoint",
+      "arm_episode_index": 351,
+      "episode_return": 15.874015748031502,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 352,
+      "arm": "checkpoint",
+      "arm_episode_index": 352,
+      "episode_return": 22.26514825295275,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 353,
+      "arm": "checkpoint",
+      "arm_episode_index": 353,
+      "episode_return": 5.048766609251968,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 354,
+      "arm": "checkpoint",
+      "arm_episode_index": 354,
+      "episode_return": 5.322588582677165,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 355,
+      "arm": "checkpoint",
+      "arm_episode_index": 355,
+      "episode_return": 19.999999999999996,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 356,
+      "arm": "checkpoint",
+      "arm_episode_index": 356,
+      "episode_return": 5.830324187992126,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 357,
+      "arm": "checkpoint",
+      "arm_episode_index": 357,
+      "episode_return": 27.55905511811023,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 358,
+      "arm": "checkpoint",
+      "arm_episode_index": 358,
+      "episode_return": 11.905511811023624,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 359,
+      "arm": "checkpoint",
+      "arm_episode_index": 359,
+      "episode_return": 17.480314960629922,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 360,
+      "arm": "checkpoint",
+      "arm_episode_index": 360,
+      "episode_return": 9.00787401574803,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 361,
+      "arm": "checkpoint",
+      "arm_episode_index": 361,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 362,
+      "arm": "checkpoint",
+      "arm_episode_index": 362,
+      "episode_return": 19.84311946358267,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 363,
+      "arm": "checkpoint",
+      "arm_episode_index": 363,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 364,
+      "arm": "checkpoint",
+      "arm_episode_index": 364,
+      "episode_return": 7.811023622047244,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 365,
+      "arm": "checkpoint",
+      "arm_episode_index": 365,
+      "episode_return": 4.409448818897639,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 366,
+      "arm": "checkpoint",
+      "arm_episode_index": 366,
+      "episode_return": 9.497170275590548,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 367,
+      "arm": "checkpoint",
+      "arm_episode_index": 367,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 368,
+      "arm": "checkpoint",
+      "arm_episode_index": 368,
+      "episode_return": 7.783679872047241,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 369,
+      "arm": "checkpoint",
+      "arm_episode_index": 369,
+      "episode_return": 15.433070866141733,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 370,
+      "arm": "checkpoint",
+      "arm_episode_index": 370,
+      "episode_return": 22.519685039370078,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 371,
+      "arm": "checkpoint",
+      "arm_episode_index": 371,
+      "episode_return": 8.506013164370076,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 372,
+      "arm": "checkpoint",
+      "arm_episode_index": 372,
+      "episode_return": 21.100286048228345,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 373,
+      "arm": "checkpoint",
+      "arm_episode_index": 373,
+      "episode_return": 6.230238065944881,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 374,
+      "arm": "checkpoint",
+      "arm_episode_index": 374,
+      "episode_return": 9.274237204724407,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 375,
+      "arm": "checkpoint",
+      "arm_episode_index": 375,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 376,
+      "arm": "checkpoint",
+      "arm_episode_index": 376,
+      "episode_return": 9.152159202755906,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 377,
+      "arm": "checkpoint",
+      "arm_episode_index": 377,
+      "episode_return": 26.726747047244082,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 378,
+      "arm": "checkpoint",
+      "arm_episode_index": 378,
+      "episode_return": 12.440944881889765,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 379,
+      "arm": "checkpoint",
+      "arm_episode_index": 379,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 380,
+      "arm": "checkpoint",
+      "arm_episode_index": 380,
+      "episode_return": 10.39370078740157,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 381,
+      "arm": "checkpoint",
+      "arm_episode_index": 381,
+      "episode_return": 8.891778420275589,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 382,
+      "arm": "checkpoint",
+      "arm_episode_index": 382,
+      "episode_return": 8.40139025590551,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 383,
+      "arm": "checkpoint",
+      "arm_episode_index": 383,
+      "episode_return": 3.180856299212599,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 384,
+      "arm": "checkpoint",
+      "arm_episode_index": 384,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 385,
+      "arm": "checkpoint",
+      "arm_episode_index": 385,
+      "episode_return": 7.393654650590551,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 386,
+      "arm": "checkpoint",
+      "arm_episode_index": 386,
+      "episode_return": 7.512180118110234,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 387,
+      "arm": "checkpoint",
+      "arm_episode_index": 387,
+      "episode_return": 20.787401574803145,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 388,
+      "arm": "checkpoint",
+      "arm_episode_index": 388,
+      "episode_return": 8.220472440944881,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 389,
+      "arm": "checkpoint",
+      "arm_episode_index": 389,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 390,
+      "arm": "checkpoint",
+      "arm_episode_index": 390,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 391,
+      "arm": "checkpoint",
+      "arm_episode_index": 391,
+      "episode_return": 13.133858267716533,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 392,
+      "arm": "checkpoint",
+      "arm_episode_index": 392,
+      "episode_return": 10.771653543307085,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 393,
+      "arm": "checkpoint",
+      "arm_episode_index": 393,
+      "episode_return": 12.755905511811024,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 394,
+      "arm": "checkpoint",
+      "arm_episode_index": 394,
+      "episode_return": 2.031373031496063,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 395,
+      "arm": "checkpoint",
+      "arm_episode_index": 395,
+      "episode_return": 10.866141732283461,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 396,
+      "arm": "checkpoint",
+      "arm_episode_index": 396,
+      "episode_return": 9.85826771653543,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 397,
+      "arm": "checkpoint",
+      "arm_episode_index": 397,
+      "episode_return": 14.009873277559054,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 398,
+      "arm": "checkpoint",
+      "arm_episode_index": 398,
+      "episode_return": 14.36220472440945,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 399,
+      "arm": "checkpoint",
+      "arm_episode_index": 399,
+      "episode_return": 22.752229945866127,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 400,
+      "arm": "checkpoint",
+      "arm_episode_index": 400,
+      "episode_return": 2.677165354330709,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 401,
+      "arm": "checkpoint",
+      "arm_episode_index": 401,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 402,
+      "arm": "checkpoint",
+      "arm_episode_index": 402,
+      "episode_return": 13.484005905511802,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 403,
+      "arm": "checkpoint",
+      "arm_episode_index": 403,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 404,
+      "arm": "checkpoint",
+      "arm_episode_index": 404,
+      "episode_return": 14.488188976377955,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 405,
+      "arm": "checkpoint",
+      "arm_episode_index": 405,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 406,
+      "arm": "checkpoint",
+      "arm_episode_index": 406,
+      "episode_return": 9.511811023622048,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 407,
+      "arm": "checkpoint",
+      "arm_episode_index": 407,
+      "episode_return": 8.44523560531496,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 408,
+      "arm": "checkpoint",
+      "arm_episode_index": 408,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 409,
+      "arm": "checkpoint",
+      "arm_episode_index": 409,
+      "episode_return": 6.8202509842519685,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 410,
+      "arm": "checkpoint",
+      "arm_episode_index": 410,
+      "episode_return": 22.519685039370074,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 411,
+      "arm": "checkpoint",
+      "arm_episode_index": 411,
+      "episode_return": 5.305025836614172,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 412,
+      "arm": "checkpoint",
+      "arm_episode_index": 412,
+      "episode_return": 8.503937007874015,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 413,
+      "arm": "checkpoint",
+      "arm_episode_index": 413,
+      "episode_return": 6.1102362204724425,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 414,
+      "arm": "checkpoint",
+      "arm_episode_index": 414,
+      "episode_return": 18.550935039370067,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 415,
+      "arm": "checkpoint",
+      "arm_episode_index": 415,
+      "episode_return": 25.039370078740163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 416,
+      "arm": "checkpoint",
+      "arm_episode_index": 416,
+      "episode_return": 7.464566929133856,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 417,
+      "arm": "checkpoint",
+      "arm_episode_index": 417,
+      "episode_return": 8.944881889763773,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 418,
+      "arm": "checkpoint",
+      "arm_episode_index": 418,
+      "episode_return": 11.653543307086615,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 419,
+      "arm": "checkpoint",
+      "arm_episode_index": 419,
+      "episode_return": 22.519685039370074,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 420,
+      "arm": "checkpoint",
+      "arm_episode_index": 420,
+      "episode_return": 13.35433070866142,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 421,
+      "arm": "checkpoint",
+      "arm_episode_index": 421,
+      "episode_return": 5.378121924212596,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 422,
+      "arm": "checkpoint",
+      "arm_episode_index": 422,
+      "episode_return": 7.338582677165351,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 423,
+      "arm": "checkpoint",
+      "arm_episode_index": 423,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 424,
+      "arm": "checkpoint",
+      "arm_episode_index": 424,
+      "episode_return": 9.592396653543306,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 425,
+      "arm": "checkpoint",
+      "arm_episode_index": 425,
+      "episode_return": 12.471948818897635,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 426,
+      "arm": "checkpoint",
+      "arm_episode_index": 426,
+      "episode_return": 8.783495324803145,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 427,
+      "arm": "checkpoint",
+      "arm_episode_index": 427,
+      "episode_return": 6.409548781988187,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 428,
+      "arm": "checkpoint",
+      "arm_episode_index": 428,
+      "episode_return": 15.30708661417323,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 429,
+      "arm": "checkpoint",
+      "arm_episode_index": 429,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 430,
+      "arm": "checkpoint",
+      "arm_episode_index": 430,
+      "episode_return": 4.287370816929134,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 431,
+      "arm": "checkpoint",
+      "arm_episode_index": 431,
+      "episode_return": 8.656803641732282,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 432,
+      "arm": "checkpoint",
+      "arm_episode_index": 432,
+      "episode_return": 13.029512180118108,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 433,
+      "arm": "checkpoint",
+      "arm_episode_index": 433,
+      "episode_return": 20.000000000000007,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 434,
+      "arm": "checkpoint",
+      "arm_episode_index": 434,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 435,
+      "arm": "checkpoint",
+      "arm_episode_index": 435,
+      "episode_return": 12.56692913385827,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 436,
+      "arm": "checkpoint",
+      "arm_episode_index": 436,
+      "episode_return": 3.698711245078738,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 437,
+      "arm": "checkpoint",
+      "arm_episode_index": 437,
+      "episode_return": 14.96062992125984,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 438,
+      "arm": "checkpoint",
+      "arm_episode_index": 438,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 439,
+      "arm": "checkpoint",
+      "arm_episode_index": 439,
+      "episode_return": 4.946604330708661,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 440,
+      "arm": "checkpoint",
+      "arm_episode_index": 440,
+      "episode_return": 8.171382874015748,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 441,
+      "arm": "checkpoint",
+      "arm_episode_index": 441,
+      "episode_return": 9.448818897637796,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 442,
+      "arm": "checkpoint",
+      "arm_episode_index": 442,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 443,
+      "arm": "checkpoint",
+      "arm_episode_index": 443,
+      "episode_return": 15.33858267716536,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 444,
+      "arm": "checkpoint",
+      "arm_episode_index": 444,
+      "episode_return": 4.781150036909448,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 445,
+      "arm": "checkpoint",
+      "arm_episode_index": 445,
+      "episode_return": 8.503937007874015,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 446,
+      "arm": "checkpoint",
+      "arm_episode_index": 446,
+      "episode_return": 8.865280511811022,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 447,
+      "arm": "checkpoint",
+      "arm_episode_index": 447,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 448,
+      "arm": "checkpoint",
+      "arm_episode_index": 448,
+      "episode_return": 7.922359436515747,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 449,
+      "arm": "checkpoint",
+      "arm_episode_index": 449,
+      "episode_return": 10.314345472440943,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 450,
+      "arm": "checkpoint",
+      "arm_episode_index": 450,
+      "episode_return": 5.260088582677166,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 451,
+      "arm": "checkpoint",
+      "arm_episode_index": 451,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 452,
+      "arm": "checkpoint",
+      "arm_episode_index": 452,
+      "episode_return": 4.985067052165354,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 453,
+      "arm": "checkpoint",
+      "arm_episode_index": 453,
+      "episode_return": 22.519685039370085,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 454,
+      "arm": "checkpoint",
+      "arm_episode_index": 454,
+      "episode_return": 12.944881889763773,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 455,
+      "arm": "checkpoint",
+      "arm_episode_index": 455,
+      "episode_return": 19.999999999999993,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 456,
+      "arm": "checkpoint",
+      "arm_episode_index": 456,
+      "episode_return": 25.039370078740156,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 457,
+      "arm": "checkpoint",
+      "arm_episode_index": 457,
+      "episode_return": 27.559055118110237,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 458,
+      "arm": "checkpoint",
+      "arm_episode_index": 458,
+      "episode_return": 7.588336614173228,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 459,
+      "arm": "checkpoint",
+      "arm_episode_index": 459,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 460,
+      "arm": "checkpoint",
+      "arm_episode_index": 460,
+      "episode_return": 10.645669291338583,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 461,
+      "arm": "checkpoint",
+      "arm_episode_index": 461,
+      "episode_return": 12.06299212598425,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 462,
+      "arm": "checkpoint",
+      "arm_episode_index": 462,
+      "episode_return": 21.353838582677163,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 463,
+      "arm": "checkpoint",
+      "arm_episode_index": 463,
+      "episode_return": 2.1656157726377954,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 464,
+      "arm": "checkpoint",
+      "arm_episode_index": 464,
+      "episode_return": 10.765901820866135,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 465,
+      "arm": "checkpoint",
+      "arm_episode_index": 465,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 466,
+      "arm": "checkpoint",
+      "arm_episode_index": 466,
+      "episode_return": 12.598425196850393,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 467,
+      "arm": "checkpoint",
+      "arm_episode_index": 467,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 468,
+      "arm": "checkpoint",
+      "arm_episode_index": 468,
+      "episode_return": 14.362204724409452,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 469,
+      "arm": "checkpoint",
+      "arm_episode_index": 469,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 470,
+      "arm": "checkpoint",
+      "arm_episode_index": 470,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 471,
+      "arm": "checkpoint",
+      "arm_episode_index": 471,
+      "episode_return": 10.740403543307078,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 472,
+      "arm": "checkpoint",
+      "arm_episode_index": 472,
+      "episode_return": 10.51968503937008,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 473,
+      "arm": "checkpoint",
+      "arm_episode_index": 473,
+      "episode_return": 9.51181102362205,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 474,
+      "arm": "checkpoint",
+      "arm_episode_index": 474,
+      "episode_return": 9.703740157480311,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 475,
+      "arm": "checkpoint",
+      "arm_episode_index": 475,
+      "episode_return": 23.87352362204723,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 476,
+      "arm": "checkpoint",
+      "arm_episode_index": 476,
+      "episode_return": 4.5984251968503935,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 477,
+      "arm": "checkpoint",
+      "arm_episode_index": 477,
+      "episode_return": 20.000000000000004,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 478,
+      "arm": "checkpoint",
+      "arm_episode_index": 478,
+      "episode_return": 9.603900098425196,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 479,
+      "arm": "checkpoint",
+      "arm_episode_index": 479,
+      "episode_return": 11.842519685039374,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 480,
+      "arm": "checkpoint",
+      "arm_episode_index": 480,
+      "episode_return": 7.454324557086613,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 481,
+      "arm": "checkpoint",
+      "arm_episode_index": 481,
+      "episode_return": 17.480314960629922,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 482,
+      "arm": "checkpoint",
+      "arm_episode_index": 482,
+      "episode_return": 12.598425196850394,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 483,
+      "arm": "checkpoint",
+      "arm_episode_index": 483,
+      "episode_return": 15.559055118110237,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 484,
+      "arm": "checkpoint",
+      "arm_episode_index": 484,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 485,
+      "arm": "checkpoint",
+      "arm_episode_index": 485,
+      "episode_return": 8.346456692913385,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 486,
+      "arm": "checkpoint",
+      "arm_episode_index": 486,
+      "episode_return": 10.173228346456694,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 487,
+      "arm": "checkpoint",
+      "arm_episode_index": 487,
+      "episode_return": 13.437699926181098,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 488,
+      "arm": "checkpoint",
+      "arm_episode_index": 488,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 489,
+      "arm": "checkpoint",
+      "arm_episode_index": 489,
+      "episode_return": 12.944143700787398,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 490,
+      "arm": "checkpoint",
+      "arm_episode_index": 490,
+      "episode_return": 17.48031496062992,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 491,
+      "arm": "checkpoint",
+      "arm_episode_index": 491,
+      "episode_return": 19.99999999999999,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 492,
+      "arm": "checkpoint",
+      "arm_episode_index": 492,
+      "episode_return": 5.738865649606299,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 493,
+      "arm": "checkpoint",
+      "arm_episode_index": 493,
+      "episode_return": 11.338582677165354,
+      "battle_won": false,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 494,
+      "arm": "checkpoint",
+      "arm_episode_index": 494,
+      "episode_return": 20.0,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 495,
+      "arm": "checkpoint",
+      "arm_episode_index": 495,
+      "episode_return": 23.307086614173215,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 496,
+      "arm": "checkpoint",
+      "arm_episode_index": 496,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 497,
+      "arm": "checkpoint",
+      "arm_episode_index": 497,
+      "episode_return": 17.480314960629915,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 498,
+      "arm": "checkpoint",
+      "arm_episode_index": 498,
+      "episode_return": 22.51968503937008,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    },
+    {
+      "schedule_index": 499,
+      "arm": "checkpoint",
+      "arm_episode_index": 499,
+      "episode_return": 18.409325787401574,
+      "battle_won": true,
+      "protocol_recoveries": 0
+    }
+  ]
+}
